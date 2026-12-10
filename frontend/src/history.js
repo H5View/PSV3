@@ -28,15 +28,15 @@ export function renderGeography(summary, { activeCategory = '', activeCountry = 
 
   const categoryEntries = Object.entries(summary.categories ?? {}).sort(([, a], [, b]) => b - a);
   const categoryBreakdown = categoryEntries.length
-    ? `<div class="geo-categories" aria-label="Category breakdown">${categoryEntries.map(([cat, count]) => {
+    ? `<div class="geo-categories" aria-label="Category distribution">${categoryEntries.map(([cat, count]) => {
       const info = categoryInfo(cat);
       const selected = activeCategory === cat;
       return `<button class="geo-chip${selected ? ' is-active' : ''}" type="button" data-filter-category="${escapeHtml(cat)}" aria-pressed="${selected}"><span class="category-dot category-${escapeHtml(cat)}" aria-hidden="true"></span><span>${escapeHtml(info.label)}</span><strong>${count}</strong></button>`;
     }).join('')}</div>`
     : '';
 
-  const maxCountry = Math.max(1, ...summary.countries.slice(0, 10).map((c) => c.events));
-  const areas = summary.countries.slice(0, 10).map(({ code, events, mapped }) => {
+  const maxCountry = Math.max(1, ...summary.countries.slice(0, 8).map((c) => c.events));
+  const areas = summary.countries.slice(0, 8).map(({ code, events, mapped }) => {
     const selected = active === code;
     return `<li><button class="text-button geo-country-btn${selected ? ' is-active' : ''}" type="button" data-country="${escapeHtml(code)}" aria-pressed="${selected}">${escapeHtml(regionName(code))}</button>
       <span class="geo-bar-wrap"><span class="geo-bar" style="--share:${events / maxCountry}"></span></span>
@@ -54,13 +54,13 @@ export function renderGeography(summary, { activeCategory = '', activeCountry = 
   const hasDates = Boolean(activeFrom || activeThrough);
 
   select('#geo-summary').innerHTML = `<div class="geo-header">
-      <p><strong>${summary.total}</strong> ${summary.total === 1 ? 'development' : 'developments'} in range</p>
+      <span class="eyebrow">Activity &amp; distribution · ${summary.total} in range</span>
       ${hasDates ? '<button class="text-button" type="button" id="clear-history">Clear dates</button>' : ''}
     </div>
+    ${timeline ? `<div class="timeline-block"><div class="event-timeline" aria-label="Developments by UTC day">${timeline}</div>
+      <p class="subtle geo-range-note">${escapeHtml(days[0].date)} — ${escapeHtml(days.at(-1).date)} UTC · Select bar to isolate day</p></div>` : ''}
     ${categoryBreakdown}
-    ${areas ? `<ul class="geo-countries">${areas}</ul>` : '<p class="subtle">No explicit country attribution in this range.</p>'}
-    ${timeline ? `<div class="event-timeline" aria-label="Developments by day">${timeline}</div>
-      <p class="subtle geo-range-note">${escapeHtml(days[0].date)} to ${escapeHtml(days.at(-1).date)} · Select a bar to filter by UTC day</p>` : ''}`;
+    ${areas ? `<ul class="geo-countries">${areas}</ul>` : '<p class="subtle">No explicit country attribution in this range.</p>'}`;
 }
 
 export async function refreshBriefing({ noCache = false } = {}) {
@@ -92,8 +92,8 @@ export async function refreshBriefing({ noCache = false } = {}) {
       .map(([category, count]) => `<span class="shift-pill">${escapeHtml(categoryInfo(category).label)} ${count > 0 ? '+' : ''}${count}</span>`);
     const cards = result.developments.map((item) => briefingCard(item)).join('');
     panel.innerHTML = `<div class="briefing-summary-bar">
-        <p class="briefing-window">${escapeHtml(timeText(result.from))} through ${escapeHtml(timeText(result.to))}${result.partial ? ' <span class="badge-inline">In progress</span>' : ''}</p>
-        <p class="briefing-deltas"><strong>What changed</strong> <span>${result.total} developments</span> <span class="delta-badge ${change > 0 ? 'is-up' : change < 0 ? 'is-down' : ''}">${change >= 0 ? '+' : ''}${change} vs prior ${escapeHtml(period === 'daily' ? 'day' : 'week')}</span>${shifts.join('')}</p>
+        <p class="briefing-window">${escapeHtml(timeText(result.from))} — ${escapeHtml(timeText(result.to))}${result.partial ? ' <span class="badge-inline">In progress</span>' : ''}</p>
+        <p class="briefing-deltas"><strong>Period delta</strong> <span>${result.total} developments</span> <span class="delta-badge ${change > 0 ? 'is-up' : change < 0 ? 'is-down' : ''}">${change >= 0 ? '+' : ''}${change} vs prior ${escapeHtml(period === 'daily' ? 'day' : 'week')}</span>${shifts.join('')}</p>
       </div>
       ${cards ? `<div class="briefing-cards">${cards}</div>` : '<p class="subtle">No published developments in this period.</p>'}`;
   } catch {
@@ -110,8 +110,8 @@ function briefingCard(item) {
     </div>
     <button class="text-button briefing-card-title" type="button" data-event-id="${escapeHtml(item.id)}">${escapeHtml(item.headline)}</button>
     <p>${escapeHtml(item.facts)}</p>
-    ${item.analysis ? `<p class="briefing-ai"><strong>AI analysis${item.analysis_model ? ` · ${escapeHtml(item.analysis_model)}` : ''}</strong> ${escapeHtml(item.analysis)}</p>` : ''}
-    ${item.links.length ? `<p class="subtle"><strong>Connections</strong> ${item.links.length} evidence-backed ${item.links.length === 1 ? 'link' : 'links'}</p>` : ''}
+    ${item.analysis ? `<div class="briefing-ai"><span class="eyebrow">AI analysis · ${escapeHtml(item.analysis_model || 'local model')}</span><p>${escapeHtml(item.analysis)}</p></div>` : ''}
+    ${item.links.length ? `<p class="subtle"><strong>Verified connections</strong> ${item.links.length} evidence-backed ${item.links.length === 1 ? 'link' : 'links'}</p>` : ''}
     <p class="briefing-followup"><strong>Follow-up</strong> ${escapeHtml(item.follow_up)}</p>
     <div class="briefing-sources">${item.sources.map((source) => {
       const url = sourceUrl(source.url);
@@ -120,33 +120,48 @@ function briefingCard(item) {
 }
 
 export function entityLinks(event) {
-  return (event.entities ?? []).map((entity) => `<li><button type="button" class="text-button"
-    data-entity="${escapeHtml(entity.id)}" data-entity-label="${escapeHtml(entity.kind === 'country'
-      ? regionName(entity.label) : entity.label)}" data-entity-kind="${escapeHtml(entity.kind)}">${escapeHtml(entity.kind === 'country' ? regionName(entity.label) : entity.label)}</button>
-    <span class="subtle">${escapeHtml(entity.kind)} · ${escapeHtml(entity.role)} · ${escapeHtml(entity.status)}</span></li>`).join('');
+  return (event.entities ?? []).map((entity) => `<li>
+    <button type="button" class="text-button"
+      data-entity="${escapeHtml(entity.id)}"
+      data-entity-label="${escapeHtml(entity.kind === 'country' ? regionName(entity.label) : entity.label)}"
+      data-entity-kind="${escapeHtml(entity.kind)}"
+      data-entity-code="${entity.kind === 'country' ? escapeHtml(entity.label) : ''}">${escapeHtml(entity.kind === 'country' ? regionName(entity.label) : entity.label)}</button>
+    <span class="entity-meta">
+      <span class="status-tag status-${escapeHtml(entity.status)}">${escapeHtml(entity.status)}</span>
+      <span class="subtle">${escapeHtml(entity.kind)} · ${escapeHtml(entity.role)}</span>
+    </span>
+  </li>`).join('');
 }
 
 export function relatedEvidence(link) {
   return (link.evidence ?? []).map(({ source, field, value }) => {
     const url = sourceUrl(source.url);
-    return `<li>${escapeHtml(field)} · ${escapeHtml(value)} ${url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">Source ↗</a>` : ''}</li>`;
+    return `<li>${escapeHtml(field)} · <code>${escapeHtml(value)}</code> ${url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">Source ↗</a>` : ''}</li>`;
   }).join('');
 }
 
 export async function openEntity(button, showDetails) {
   try {
-    const query = new URLSearchParams({ entity: button.dataset.entity });
+    const entityId = button.dataset.entity;
+    const query = new URLSearchParams({ entity: entityId });
     const response = await fetch(`/api/network?${query}`);
     if (!response.ok) throw new Error('Associated developments unavailable');
     const { events } = await response.json();
     if (!button.isConnected || !button.closest('dialog')?.open) return;
     const kind = button.dataset.entityKind ? `<p class="subtle entity-kicker">Entity network · ${escapeHtml(button.dataset.entityKind)}</p>` : '';
+    const countryCode = button.dataset.entityCode;
+    const filterAction = countryCode && /^[A-Z]{2}$/.test(countryCode)
+      ? `<div class="detail-actions"><button class="control locate-btn" type="button" data-filter-country="${escapeHtml(countryCode)}">Filter dashboard by ${escapeHtml(regionName(countryCode))}</button></div>`
+      : '';
     showDetails(`${kind}<h2 id="detail-title" tabindex="-1">${escapeHtml(button.dataset.entityLabel)}</h2>
-      <p class="subtle">${events.length} connected ${events.length === 1 ? 'record' : 'records'} in published chronology</p>
+      <p class="subtle">${events.length} connected ${events.length === 1 ? 'record' : 'records'} in chronological order</p>
+      ${filterAction}
       <ul class="detail-links network-list">${events.map((event) => {
-        const proof = (event.entities ?? []).flatMap((link) => (link.evidence ?? []).map((item) => `${link.role}: ${item.field} (${item.value})`));
+        const links = event.entities ?? [];
+        const status = links[0]?.status ?? 'verified';
+        const proof = links.flatMap((link) => (link.evidence ?? []).map((item) => `${link.role}: ${item.field} (${item.value})`));
         return `<li><button class="text-button" type="button" data-event-id="${escapeHtml(event.id)}">${escapeHtml(event.headline)}</button>
-          <p class="subtle">${publicationLabel(event.precision)} ${escapeHtml(timeText(event.published_at, event.precision))}</p>
+          <p class="subtle"><span class="status-tag status-${escapeHtml(status)}">${escapeHtml(status)}</span> ${publicationLabel(event.precision)} ${escapeHtml(timeText(event.published_at, event.precision))}</p>
           ${proof.length ? `<p class="relation-proof">${escapeHtml(proof[0])}</p>` : ''}</li>`;
       }).join('')}</ul>`, button, { kicker: 'ENTITY NETWORK', pushHistory: true });
   } catch {

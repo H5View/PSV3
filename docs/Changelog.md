@@ -2,9 +2,10 @@
 
 ## 2026-12-10 — Phase IV
 
-- Refined the Global View dashboard layout, hero range summary metrics, unified `36px` filter controls, active filter chips, reset action, and server-backed feed ordering (`priority` / `recent`) with loaded-feed search.
-- Added scrollable source freshness popovers with `Rolling feed` vs `Dated archive` coverage badges, interactive category/country/timeline breakdowns, globe focus-on-event, and detail-drawer back-navigation across entity networks and related records.
-- Added summary cards to the loopback engine status interface and verified the production bundle in headless Chrome 159 alongside the 35-test Python suite. See [Phase IV Verification](Phase%20IV%20Verification.md).
+- Refined the Global View dashboard layout into a near-black monochrome interface with `1:50m` Natural Earth boundaries, atmospheric limb shader, WebGL `Points` surface layer + spatial clustering, hover coordinate readout, globe focus/selection highlight, and integrated UTC timeline/category/jurisdiction controls.
+- Added range telemetry pills, unified filter controls with active filter chips, server-backed feed ordering (`priority` / `recent`), `/` keyboard-accessible loaded-feed search, and filterable source freshness popovers (`All`, `Delayed/Off`, `Dated archive`, `Rolling`).
+- Upgraded the Intelligence Explorer drawer with back-navigation, `"Center on Global View"`, `"Filter dashboard by country"`, and explicit `verified` / `inferred` / `model-generated` status tags; added summary cards to the loopback engine status page.
+- Verified with the 35-test Python suite, Vite production build, and Chrome DevTools Protocol multi-viewport inspection (`1440×900`, `834×1194`, `390×844`) with zero horizontal overflow. See [Phase IV Verification](Phase%20IV%20Verification.md).
 
 ## 2026-12-10 — Phase III
 

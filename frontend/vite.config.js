@@ -7,6 +7,7 @@ export default defineConfig({
       output: {
         manualChunks(moduleId) {
           if (moduleId.includes('/node_modules/three/')) return 'three';
+          if (moduleId.includes('/node_modules/world-atlas/')) return 'atlas';
         },
       },
     },

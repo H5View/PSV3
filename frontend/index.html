@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#101113">
+    <meta name="theme-color" content="#0a0b0d">
     <meta name="description" content="Phantom Strike brings public-source developments into one global intelligence dashboard.">
     <title>Phantom Strike · Global Intelligence</title>
     <script type="module" src="/src/main.js"></script>
@@ -19,7 +19,7 @@
         <nav class="navigation" aria-label="Intelligence">
           <a href="#overview" aria-current="location">Overview</a>
           <a href="#global-view">Global View</a>
-          <a href="#briefing-section">Briefing</a>
+          <a href="#briefing-section">Briefings</a>
           <a href="#feed">Intelligence Feed</a>
         </nav>
         <button class="freshness-button" id="freshness-button" type="button" aria-expanded="false" aria-controls="source-popover">
@@ -43,6 +43,7 @@
         <div class="snapshot">
           <span class="eyebrow">Latest source collection</span>
           <span id="last-collection">Checking…</span>
+          <span class="shortcut-hint">Press <kbd>/</kbd> to search feed</span>
         </div>
       </section>
 
@@ -51,7 +52,7 @@
           <label>Category <select name="category" id="category-filter">
             <option value="">All categories</option>
           </select></label>
-          <label>Time range <select name="hours" id="time-filter">
+          <label>Time window <select name="hours" id="time-filter">
             <option value="24">Last 24 hours</option>
             <option value="72">Last 3 days</option>
             <option value="168" selected>Last 7 days</option>
@@ -59,22 +60,22 @@
             <option value="2160">Last 90 days</option>
             <option value="8760">Last year</option>
           </select></label>
-          <label>Country <select name="country" id="country-filter"><option value="">All countries</option></select></label>
-          <label>From <input name="start_date" id="history-from" type="date"></label>
-          <label>Through <input name="end_date" id="history-through" type="date"></label>
-          <label>Significance <select name="min_significance" id="significance-filter">
+          <label>Jurisdiction <select name="country" id="country-filter"><option value="">All countries</option></select></label>
+          <label>From (UTC) <input name="start_date" id="history-from" type="date"></label>
+          <label>Through (UTC) <input name="end_date" id="history-through" type="date"></label>
+          <label>Min score <select name="min_significance" id="significance-filter">
             <option value="0">All scores</option>
             <option value="40">40 and above</option>
             <option value="60">60 and above</option>
             <option value="80">80 and above</option>
           </select></label>
-          <label>Order <select name="order" id="order-filter">
+          <label>Sort <select name="order" id="order-filter">
             <option value="priority" selected>Priority score</option>
             <option value="recent">Most recent</option>
           </select></label>
         </form>
         <div class="filter-actions">
-          <button class="control" id="reset-filters" type="button" hidden>Reset filters</button>
+          <button class="control" id="reset-filters" type="button" hidden>Reset</button>
           <button class="control refresh" id="refresh" type="button"><span aria-hidden="true">↻</span> Refresh</button>
         </div>
       </div>
@@ -84,8 +85,11 @@
       <div class="overview-grid">
         <section class="panel global-view" id="global-view" aria-labelledby="map-title">
           <div class="panel-heading">
-            <h2 id="map-title">Global View</h2>
-            <span id="map-count" class="subtle">Checking locations</span>
+            <div class="panel-title-group">
+              <h2 id="map-title">Global View</h2>
+              <span id="map-count" class="subtle">Checking locations</span>
+            </div>
+            <span class="eyebrow">1:50m Natural Earth</span>
           </div>
           <div class="map-area" id="map-area">
             <div class="globe" id="globe"></div>
@@ -93,18 +97,17 @@
             <div class="map-controls" id="map-controls" aria-label="Globe controls" hidden>
               <button type="button" data-map-control="in" aria-label="Zoom in" title="Zoom in">+</button>
               <button type="button" data-map-control="out" aria-label="Zoom out" title="Zoom out">−</button>
-              <button type="button" data-map-control="reset" aria-label="Reset globe orientation" title="Reset globe orientation">⌖</button>
+              <button type="button" data-map-control="reset" aria-label="Reset globe orientation" title="Reset orientation">⌖</button>
+              <button type="button" data-map-control="spin" aria-label="Toggle globe rotation" aria-pressed="false" title="Toggle rotation">⟳</button>
             </div>
-            <p class="map-instructions" id="map-instructions" hidden>Drag to rotate · Scroll or pinch to zoom</p>
+            <p class="map-instructions" id="map-instructions" hidden>Drag to rotate · Scroll to zoom · Arrow keys navigate</p>
           </div>
           <div class="map-footer">
             <div class="legend" id="legend" aria-label="Map category legend"></div>
-            <span class="map-credit">Natural Earth</span>
           </div>
-          <details class="mapped-list" id="geography-panel" open>
-            <summary>Geographic summary and timeline</summary>
+          <div class="geo-section" id="geography-panel">
             <div id="geo-summary" class="geo-summary"></div>
-          </details>
+          </div>
           <details class="mapped-list" id="mapped-list" hidden>
             <summary>Browse mapped developments</summary>
             <div id="mapped-events" class="mapped-events"></div>
@@ -113,8 +116,8 @@
 
         <section class="panel briefing" aria-labelledby="briefing-title">
           <div class="panel-heading">
-            <h2 id="briefing-title">Priority briefing</h2>
-            <span class="subtle">Top ranked</span>
+            <h2 id="briefing-title">Priority queue</h2>
+            <span class="subtle">Highest score</span>
           </div>
           <div id="briefing" class="briefing-content" aria-live="polite"><p class="empty-message">Checking published developments…</p></div>
         </section>
@@ -122,7 +125,10 @@
 
       <section class="panel global-briefing" id="briefing-section" aria-labelledby="global-briefing-title">
         <div class="panel-heading">
-          <h2 id="global-briefing-title">Global intelligence briefing</h2>
+          <div class="panel-title-group">
+            <h2 id="global-briefing-title">Intelligence briefing</h2>
+            <span class="eyebrow">Source-attributed digest</span>
+          </div>
           <div class="briefing-controls">
             <label class="briefing-period">Period
               <select id="briefing-period">
@@ -130,7 +136,7 @@
                 <option value="weekly">Weekly</option>
               </select>
             </label>
-            <label class="briefing-period">Ending <input id="briefing-ending" type="date"></label>
+            <label class="briefing-period">Ending (UTC) <input id="briefing-ending" type="date"></label>
           </div>
         </div>
         <div id="global-briefing-content" class="briefing-content" aria-live="polite">Loading the latest briefing…</div>
@@ -144,19 +150,22 @@
           </div>
           <label class="feed-search">
             <span class="sr-only">Filter loaded developments</span>
-            <input id="feed-search" type="search" placeholder="Filter loaded feed…" autocomplete="off">
+            <input id="feed-search" type="search" placeholder="Filter loaded feed (/)…" autocomplete="off">
           </label>
         </div>
         <div id="feed-events"><p class="empty-message">Checking published developments…</p></div>
       </section>
     </main>
 
-    <footer class="site-footer"><span>Phantom Strike</span><span>Public-source intelligence</span></footer>
+    <footer class="site-footer">
+      <span>PHANTOM STRIKE V3</span>
+      <span>Local-first public-source intelligence</span>
+    </footer>
     <dialog class="event-dialog" id="event-dialog" aria-labelledby="detail-title">
       <div class="dialog-top">
         <div class="dialog-nav">
           <button class="control icon-control" id="back-detail" type="button" aria-label="Back to previous record" hidden>←</button>
-          <span id="dialog-kicker">INTELLIGENCE</span>
+          <span id="dialog-kicker">EXPLORER</span>
         </div>
         <button class="control icon-control" id="close-detail" type="button" aria-label="Close intelligence panel" autofocus>×</button>
       </div>

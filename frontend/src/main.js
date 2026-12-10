@@ -16,6 +16,7 @@ const notice = select('#request-notice');
 const activeFiltersEl = select('#active-filters');
 const resetFiltersBtn = select('#reset-filters');
 const feedSearchInput = select('#feed-search');
+const mapInstructions = select('#map-instructions');
 const pageSize = 100;
 const eventsById = new Map();
 let events = [];
@@ -23,6 +24,8 @@ let mappedEvents = [];
 let mapTruncated = false;
 let nextOffset = null;
 let freshness = null;
+let freshnessFilter = 'all';
+let freshnessError = false;
 let refreshController;
 let detailController;
 let returnFocus;
@@ -77,17 +80,17 @@ function renderActiveFilters() {
   const chips = [];
   const { category, hours, country, start_date: from, end_date: through, min_significance: minSig, order } = filters.elements;
   if (category.value) chips.push({ key: 'category', label: `Category: ${categoryInfo(category.value).label}` });
-  if (country.value) chips.push({ key: 'country', label: `Country: ${regionName(country.value)}` });
+  if (country.value) chips.push({ key: 'country', label: `Jurisdiction: ${regionName(country.value)}` });
   if (from.value || through.value) {
     const range = from.value && through.value
       ? (from.value === through.value ? from.value : `${from.value} → ${through.value}`)
       : (from.value ? `From ${from.value}` : `Through ${through.value}`);
-    chips.push({ key: 'dates', label: `Dates: ${range}` });
+    chips.push({ key: 'dates', label: `UTC: ${range}` });
   } else if (hours.value !== '168') {
     chips.push({ key: 'hours', label: hours.selectedOptions[0]?.textContent || `${hours.value}h` });
   }
   if (minSig.value !== '0') chips.push({ key: 'min_significance', label: `Score ≥ ${minSig.value}` });
-  if (order.value !== 'priority') chips.push({ key: 'order', label: 'Order: Most recent' });
+  if (order.value !== 'priority') chips.push({ key: 'order', label: 'Sort: Most recent' });
 
   const hasCustom = chips.length > 0 || feedSearchInput.value.trim() !== '';
   resetFiltersBtn.hidden = !hasCustom;
@@ -97,7 +100,8 @@ function renderActiveFilters() {
   )).join('');
 }
 
-function renderFreshness(error = false) {
+function renderFreshness(error = freshnessError) {
+  freshnessError = error;
   const state = error ? 'unavailable' : freshness?.state ?? 'unavailable';
   const labels = { fresh: 'Sources current', stale: 'Sources delayed', unavailable: 'Source status unavailable' };
   select('#freshness-label').textContent = labels[state] ?? labels.unavailable;
@@ -107,21 +111,37 @@ function renderFreshness(error = false) {
   const sources = freshness?.sources ?? [];
   const counts = { fresh: 0, stale: 0, unavailable: 0 };
   for (const source of sources) counts[source.state] = (counts[source.state] ?? 0) + 1;
+  const filteredSources = sources.filter((source) => {
+    if (freshnessFilter === 'issues') return source.state !== 'fresh';
+    if (freshnessFilter === 'rolling') return source.rolling_feed;
+    if (freshnessFilter === 'archive') return !source.rolling_feed;
+    return true;
+  });
+
+  const tabs = sources.length ? `<div class="popover-tabs" role="tablist" aria-label="Filter sources">
+    ${[
+      ['all', `All (${sources.length})`],
+      ['issues', `Delayed/Off (${counts.stale + counts.unavailable})`],
+      ['archive', 'Dated archive'],
+      ['rolling', 'Rolling'],
+    ].map(([id, text]) => `<button type="button" class="popover-tab${freshnessFilter === id ? ' is-active' : ''}" data-freshness-tab="${id}">${text}</button>`).join('')}
+  </div>` : '';
 
   sourcePopover.innerHTML = `<div class="popover-head">
       <h2>Source freshness</h2>
       ${sources.length ? `<p class="popover-counts">${counts.fresh} current · ${counts.stale} delayed · ${counts.unavailable} unavailable</p>` : ''}
     </div>
+    ${tabs}
     ${error ? '<p class="popover-note">The latest check could not reach the published feed.</p>' : ''}
-    ${sources.length
-      ? `<ul class="popover-list">${sources.map((source) => `<li>
+    ${filteredSources.length
+      ? `<ul class="popover-list">${filteredSources.map((source) => `<li>
           <div class="popover-row-top">
             <span>${escapeHtml(source.name)}</span>
             <span class="coverage-badge ${source.rolling_feed ? 'is-rolling' : 'is-archive'}">${source.rolling_feed ? 'Rolling feed' : 'Dated archive'}</span>
           </div>
           <span class="popover-row-meta">${timeElement(source.last_success_at)} · ${escapeHtml(labels[source.state] ?? labels.unavailable)}</span>
         </li>`).join('')}</ul>`
-      : '<p class="popover-note">Source collection times will appear here when available.</p>'}
+      : `<p class="popover-note">${sources.length ? 'No sources match this filter.' : 'Source collection times will appear here when available.'}</p>`}
     ${freshness ? '<p class="popover-note">Freshness follows the collection schedule for each source. Rolling feeds retain only their latest provider snapshot.</p>' : ''}`;
 }
 
@@ -153,7 +173,7 @@ function renderEvents(availability = 'ready') {
   const mappedList = select('#mapped-list');
   mappedList.hidden = !mapped.length;
   select('#mapped-events').innerHTML = rankedEvents(mapped).map((event) => detailButton(event)).join('');
-  select('#map-count').textContent = `${mapped.length} mapped${mapTruncated ? ' · narrow filters to see more' : ''}`;
+  select('#map-count').textContent = `${mapped.length} mapped${mapTruncated ? ' · 500 cap' : ''}`;
   const mappedMetric = select('#metric-mapped');
   if (mappedMetric) mappedMetric.textContent = `${mapped.length}${mapTruncated ? '+' : ''} mapped`;
   globe?.setEvents(mapped, mapHours());
@@ -173,15 +193,17 @@ function renderEvents(availability = 'ready') {
       unavailable: ['The published feed could not be reached.', 'Use Refresh to check for published intelligence again.'],
       ready: neverPublished
         ? ['No briefing is available yet.', 'Published developments will appear here after the first collection.']
-        : ['No developments match these filters.', 'Select a wider time range or lower significance threshold.'],
+        : ['No developments match these filters.', 'No developments match these filters. Widen the window or reset filters to restore the full view.'],
     };
     const [brief, list] = messages[availability];
     briefing.innerHTML = `<p class="empty-message">${brief}</p>`;
-    feed.innerHTML = `<p class="empty-message">${list}</p>`;
+    feed.innerHTML = `<div class="empty-state"><p class="empty-message">${list}</p>${
+      availability === 'ready' && !neverPublished ? '<button class="control" type="button" id="empty-reset">Reset filters</button>' : ''
+    }</div>`;
     return;
   }
 
-  briefing.innerHTML = `<ol class="brief-list">${rankedEvents(events, 4).map((event) => `
+  briefing.innerHTML = `<ol class="brief-list">${rankedEvents(events, 5).map((event) => `
     <li><button type="button" class="brief-event" data-event-id="${escapeHtml(event.id)}">
       <span class="brief-top">${categoryLabel(event.category)}<span class="score" title="Significance ${event.significance} of 100">${event.significance}<span> / 100</span></span></span>
       <span class="brief-title">${escapeHtml(event.headline)}</span>
@@ -301,7 +323,7 @@ async function refreshEvents({ changeFilters = false, append = false, background
       });
     }
     freshness = result.freshness;
-    renderFreshness();
+    renderFreshness(false);
     const delayed = freshness.state === 'stale';
     notice.textContent = delayed ? 'Some sources are delayed. Published intelligence remains available.' : '';
     notice.hidden = !delayed;
@@ -360,10 +382,11 @@ function eventDetails(event) {
     ? event.relationships : event.related_event_ids.map((event_id) => ({ event_id }));
   const relationships = links.map((link) => {
     const { event_id, basis } = link;
+    const status = link.status ?? 'verified';
     const related = eventsById.get(event_id);
     const proof = relatedEvidence(link);
     return `<li><button class="text-button" type="button" data-event-id="${escapeHtml(event_id)}">${escapeHtml(related?.headline ?? 'Open related record')} <span aria-hidden="true">›</span></button>
-      ${basis ? `<p class="subtle">${escapeHtml(link.status ?? 'verified')} · ${escapeHtml(basis)}</p>` : ''}
+      <p class="subtle"><span class="status-tag status-${escapeHtml(status)}">${escapeHtml(status)}</span>${basis ? ` ${escapeHtml(basis)}` : ''}</p>
       ${proof ? `<ul class="relation-proof">${proof}</ul>` : ''}</li>`;
   }).join('');
   const entities = entityLinks(event);
@@ -378,14 +401,14 @@ function eventDetails(event) {
   const locateBtn = hasCoordinates(event)
     ? `<button class="control locate-btn" type="button" data-focus-event="${escapeHtml(event.id)}">Center on Global View</button>`
     : '';
-  const interpretation = [event.why_it_matters ? `<h4>Why it matters</h4><p>${escapeHtml(event.why_it_matters)}</p>` : '', event.analysis ? `<h4>Analysis</h4><p>${escapeHtml(event.analysis)}</p>` : ''].join('');
+  const interpretation = [event.why_it_matters ? `<h4>Why it matters</h4><p>${escapeHtml(event.why_it_matters)}</p>` : '', event.analysis ? `<h4>Source excerpt</h4><p>${escapeHtml(event.analysis)}</p>` : ''].join('');
   return `<div class="detail-meta">${categoryLabel(event.category)}<span class="score">${event.significance}<span> / 100 significance</span></span></div>
     <h2 id="detail-title" tabindex="-1">${escapeHtml(event.headline)}</h2>
     ${locateBtn ? `<div class="detail-actions">${locateBtn}</div>` : ''}
-    ${detailSection('Source summary', `<p>${escapeHtml(event.summary)}</p>`)}
+    ${detailSection('Source facts', `<p>${escapeHtml(event.summary)}</p>`)}
     ${detailSection(event.analysis_model ? 'AI interpretation' : 'Interpretation', interpretation
-      ? `${event.analysis_model ? `<p class="subtle">Generated with ${escapeHtml(event.analysis_model)}${analysisSource ? ` from ${escapeHtml(analysisSource.name)}` : ''}</p>` : ''}${interpretation}`
-      : '<p class="subtle">No interpretation has been published.</p>')}
+      ? `${event.analysis_model ? `<p class="ai-attribution"><span class="status-tag status-ai">Model-generated</span> ${escapeHtml(event.analysis_model)}${analysisSource ? ` · grounded in ${escapeHtml(analysisSource.name)}` : ''}</p>` : ''}${interpretation}`
+      : '<p class="subtle">No AI interpretation has been published.</p>')}
     ${detailSection('Event record', `<dl>
       <dt>Location</dt><dd>${locale}${coords}</dd>
       <dt>Evidence</dt><dd>${escapeHtml(evidence)}</dd>
@@ -393,15 +416,15 @@ function eventDetails(event) {
       <dt>Collected</dt><dd>${timeElement(event.collected_at)}</dd>
       <dt>Updated</dt><dd>${timeElement(event.updated_at)}</dd>
       ${event.organizations.length ? `<dt>Organizations</dt><dd>${escapeHtml(event.organizations.join(', '))}</dd>` : ''}
-      ${event.countries.length ? `<dt>Countries</dt><dd>${escapeHtml(event.countries.map(regionName).join(', '))}</dd>` : ''}
+      ${event.countries.length ? `<dt>Jurisdictions</dt><dd>${escapeHtml(event.countries.map(regionName).join(', '))}</dd>` : ''}
     </dl>`)}
-    ${factors ? detailSection('Significance criteria', `<ul class="factor-list">${factors}</ul>`) : ''}
+    ${factors ? detailSection('Significance breakdown', `<ul class="factor-list">${factors}</ul>`) : ''}
     ${detailSection('Original sources', `<ul class="detail-sources">${sources}</ul>`)}
     ${entities ? detailSection('Connected entities', `<ul class="detail-links">${entities}</ul>`) : ''}
     ${detailSection('Related developments', relationships ? `<ul class="detail-links">${relationships}</ul>` : '<p class="subtle">No linked developments have been published.</p>')}`;
 }
 
-function showDetails(html, trigger, { kicker = 'INTELLIGENCE', pushHistory = false } = {}) {
+function showDetails(html, trigger, { kicker = 'RECORD', pushHistory = false, eventId = null } = {}) {
   const fromInsideDialog = Boolean(trigger?.closest?.('#event-dialog'));
   if (!dialog.open) {
     detailHistory = [];
@@ -413,7 +436,8 @@ function showDetails(html, trigger, { kicker = 'INTELLIGENCE', pushHistory = fal
   } else if (!fromInsideDialog) {
     detailHistory = [];
   }
-  currentDetail = { html, kicker };
+  currentDetail = { html, kicker, eventId };
+  globe?.selectEvent(eventId);
   dialogKicker.textContent = kicker;
   backButton.hidden = detailHistory.length === 0;
   detail.innerHTML = html;
@@ -426,13 +450,13 @@ async function openEvent(id, trigger) {
   const pushHistory = Boolean(trigger?.closest?.('#event-dialog'));
   let event = eventsById.get(id);
   if (event) {
-    showDetails(eventDetails(event), trigger, { kicker: 'INTELLIGENCE', pushHistory });
+    showDetails(eventDetails(event), trigger, { kicker: 'RECORD', pushHistory, eventId: event.id });
     return;
   }
   const controller = new AbortController();
   detailController = controller;
   showDetails('<h2 id="detail-title" tabindex="-1">Intelligence record</h2><p role="status">Loading development…</p>', trigger, {
-    kicker: 'INTELLIGENCE', pushHistory,
+    kicker: 'RECORD', pushHistory, eventId: id,
   });
   try {
     const response = await fetch(`/api/events/${encodeURIComponent(id)}`, { signal: controller.signal });
@@ -440,11 +464,11 @@ async function openEvent(id, trigger) {
     event = await response.json();
     if (!controller.signal.aborted) {
       eventsById.set(event.id, event);
-      showDetails(eventDetails(event), trigger, { kicker: 'INTELLIGENCE', pushHistory: false });
+      showDetails(eventDetails(event), trigger, { kicker: 'RECORD', pushHistory: false, eventId: event.id });
     }
   } catch {
     if (!controller.signal.aborted) showDetails('<h2 id="detail-title" tabindex="-1">Development unavailable</h2><p>This record could not be loaded.</p>', trigger, {
-      kicker: 'INTELLIGENCE', pushHistory: false,
+      kicker: 'RECORD', pushHistory: false,
     });
   }
 }
@@ -456,7 +480,7 @@ function openMarker(members, trigger) {
   }
   detailController?.abort();
   showDetails(`<h2 id="detail-title" tabindex="-1">${members.length} developments</h2><p class="subtle">These source locations overlap at this zoom level.</p><div class="cluster-events">${rankedEvents(members).map((event) => detailButton(event)).join('')}</div>`, trigger, {
-    kicker: 'CLUSTER',
+    kicker: 'CLUSTER', eventId: members[0]?.id ?? null,
   });
 }
 
@@ -490,6 +514,7 @@ backButton.addEventListener('click', () => {
   const previous = detailHistory.pop();
   if (!previous) return;
   currentDetail = previous;
+  globe?.selectEvent(previous.eventId ?? null);
   dialogKicker.textContent = previous.kicker;
   backButton.hidden = detailHistory.length === 0;
   detail.innerHTML = previous.html;
@@ -500,6 +525,7 @@ dialog.addEventListener('close', () => {
   detailController?.abort();
   detailHistory = [];
   currentDetail = null;
+  globe?.selectEvent(null);
   if (returnFocus?.isConnected) returnFocus.focus();
   else select('#map-title').closest('section').querySelector('summary')?.focus();
 });
@@ -514,16 +540,37 @@ document.addEventListener('keydown', (event) => {
     toggleFreshness(false);
     freshnessButton.focus();
   }
+  if (event.key === '/' && !dialog.open && !['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName)) {
+    event.preventDefault();
+    feedSearchInput.focus();
+  }
 });
 document.addEventListener('click', (event) => {
+  const tab = event.target.closest('button[data-freshness-tab]');
+  if (tab) {
+    freshnessFilter = tab.dataset.freshnessTab;
+    renderFreshness();
+    return;
+  }
   const focusBtn = event.target.closest('button[data-focus-event]');
   if (focusBtn) {
     const target = eventsById.get(focusBtn.dataset.focusEvent);
     if (target && hasCoordinates(target)) {
       dialog.close();
       select('#global-view')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
-      globe?.focus(target.location.latitude, target.location.longitude);
+      globe?.focus(target.location.latitude, target.location.longitude, target.id);
     }
+    return;
+  }
+  const filterCountryBtn = event.target.closest('button[data-filter-country]');
+  if (filterCountryBtn) {
+    filters.elements.country.value = filterCountryBtn.dataset.filterCountry;
+    dialog.close();
+    refreshEvents({ changeFilters: true });
+    return;
+  }
+  if (event.target.closest('#empty-reset')) {
+    resetAllFilters();
     return;
   }
   const button = event.target.closest('button[data-event-id]');
@@ -597,13 +644,33 @@ function showMapFallback() {
   select('#map-instructions').hidden = true;
 }
 
+function updateReadout(members) {
+  if (!mapInstructions) return;
+  if (!members?.length) {
+    mapInstructions.textContent = 'Drag to rotate · Scroll to zoom · Arrow keys navigate';
+    return;
+  }
+  const rep = members[0];
+  const cat = categoryInfo(rep.category).label;
+  if (members.length > 1) {
+    mapInstructions.textContent = `Cluster (${members.length}) · Lead: ${cat} · ${rep.headline} · ${rep.significance}/100`;
+    return;
+  }
+  const lat = rep.location.latitude.toFixed(2);
+  const lon = rep.location.longitude.toFixed(2);
+  mapInstructions.textContent = `${cat} · ${rep.headline} · ${lat}°, ${lon}° · ${rep.significance}/100`;
+}
+
 import('./globe.js').then(({ createGlobe }) => {
-  globe = createGlobe(select('#globe'), openMarker, showMapFallback);
+  globe = createGlobe(select('#globe'), openMarker, showMapFallback, updateReadout);
   select('#map-controls').hidden = false;
   select('#map-instructions').hidden = false;
   select('#map-controls').addEventListener('click', (event) => {
     const control = event.target.closest('[data-map-control]');
-    if (control) globe.control(control.dataset.mapControl);
+    if (!control) return;
+    const spinning = globe.control(control.dataset.mapControl);
+    const spinBtn = select('[data-map-control="spin"]');
+    if (spinBtn) spinBtn.setAttribute('aria-pressed', String(Boolean(spinning)));
   });
   globe.setEvents(mappedEvents, mapHours());
 }).catch(showMapFallback);

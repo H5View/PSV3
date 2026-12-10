@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { feature, mesh } from 'topojson-client';
-import atlas from 'world-atlas/countries-110m.json';
+import atlas from 'world-atlas/countries-50m.json';
 import { categoryInfo } from './data.js';
 
 const radians = Math.PI / 180;
@@ -14,10 +14,10 @@ function geoVector(latitude, longitude) {
   return new THREE.Vector3(Math.cos(lat) * Math.cos(lon), Math.sin(lat), -Math.cos(lat) * Math.sin(lon));
 }
 
-function earthTexture() {
+function earthTexture(maxAnisotropy = 4) {
   const canvas = document.createElement('canvas');
-  canvas.width = 2048;
-  canvas.height = 1024;
+  canvas.width = 4096;
+  canvas.height = 2048;
   const context = canvas.getContext('2d');
   if (!context) throw new Error('Canvas 2D unavailable');
   const { width, height } = canvas;
@@ -31,13 +31,32 @@ function earthTexture() {
     if (close) context.closePath();
   };
 
-  context.fillStyle = '#11161b';
+  context.fillStyle = '#0e1217';
   context.fillRect(0, 0, width, height);
+
+  context.beginPath();
+  context.strokeStyle = 'rgba(122, 140, 156, 0.14)';
+  context.lineWidth = 1;
+  for (let longitude = -180; longitude < 180; longitude += 15) {
+    if (longitude !== 0) line([[longitude, -90], [longitude, 90]]);
+  }
+  for (let latitude = -75; latitude < 90; latitude += 15) {
+    if (latitude !== 0) line([[-180, latitude], [180, latitude]]);
+  }
+  context.stroke();
+
+  context.beginPath();
+  context.strokeStyle = 'rgba(141, 180, 210, 0.24)';
+  context.lineWidth = 1.25;
+  line([[0, -90], [0, 90]]);
+  line([[-180, 0], [180, 0]]);
+  context.stroke();
+
   const land = feature(atlas, atlas.objects.land);
   const landFeatures = land.type === 'FeatureCollection' ? land.features : [land];
-  context.fillStyle = '#2e373d';
-  context.strokeStyle = '#536067';
-  context.lineWidth = 0.95;
+  context.fillStyle = '#21272f';
+  context.strokeStyle = '#404b57';
+  context.lineWidth = 1.3;
   for (const { geometry } of landFeatures) {
     const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
     for (const polygon of polygons) {
@@ -49,45 +68,70 @@ function earthTexture() {
   }
 
   context.beginPath();
-  context.lineWidth = 0.8;
-  context.strokeStyle = '#606d73';
+  context.lineWidth = 1.1;
+  context.strokeStyle = '#4d5a67';
   for (const border of mesh(atlas, atlas.objects.countries, (first, second) => first !== second).coordinates) line(border);
-  context.stroke();
-
-  context.beginPath();
-  context.strokeStyle = 'rgba(130, 148, 160, 0.22)';
-  context.lineWidth = 0.75;
-  for (let longitude = -180; longitude < 180; longitude += 15) line([[longitude, -90], [longitude, 90]]);
-  for (let latitude = -75; latitude < 90; latitude += 15) line([[-180, latitude], [180, latitude]]);
   context.stroke();
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
-  texture.anisotropy = 4;
+  texture.anisotropy = Math.min(8, maxAnisotropy);
   return texture;
 }
 
-function occluded(position, camera) {
-  return position.dot(camera.position) <= 1.015;
+function createAtmosphere() {
+  const geometry = new THREE.SphereGeometry(1.032, 64, 48);
+  const material = new THREE.ShaderMaterial({
+    side: THREE.BackSide,
+    transparent: true,
+    depthWrite: false,
+    uniforms: {},
+    vertexShader: `
+      varying vec3 vNormal;
+      varying vec3 vView;
+      void main() {
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        vNormal = normalize(normalMatrix * normal);
+        vView = normalize(-mv.xyz);
+        gl_Position = projectionMatrix * mv;
+      }
+    `,
+    fragmentShader: `
+      varying vec3 vNormal;
+      varying vec3 vView;
+      void main() {
+        float rim = pow(clamp(1.0 - dot(-vNormal, vView), 0.0, 1.0), 3.6);
+        gl_FragColor = vec4(0.55, 0.71, 0.84, rim * 0.22);
+      }
+    `,
+  });
+  return new THREE.Mesh(geometry, material);
 }
 
-function groupMarkers(markers, camera, width, height) {
+function groupMarkers(markers, camera, width, height, selectedId) {
   const groups = [];
   const cells = new Map();
   const projection = new THREE.Vector3();
-  for (const marker of markers) {
-    if (occluded(marker.position, camera)) continue;
-    projection.copy(marker.position).multiplyScalar(1.012).project(camera);
-    const x = (projection.x + 1) * width / 2;
-    const y = (1 - projection.y) * height / 2;
+  const camX = camera.position.x;
+  const camY = camera.position.y;
+  const camZ = camera.position.z;
+  for (let i = 0; i < markers.length; i += 1) {
+    const marker = markers[i];
+    const p = marker.position;
+    if (p.x * camX + p.y * camY + p.z * camZ <= 1.015) continue;
+    projection.set(p.x * 1.012, p.y * 1.012, p.z * 1.012).project(camera);
+    const x = (projection.x + 1) * width * 0.5;
+    const y = (1 - projection.y) * height * 0.5;
     if (x < 5 || x > width - 5 || y < 5 || y > height - 5) continue;
     const cellX = Math.floor(x / markerDistance);
     const cellY = Math.floor(y / markerDistance);
     let group;
     for (let dx = -1; dx <= 1; dx += 1) {
       for (let dy = -1; dy <= 1; dy += 1) {
-        const nearby = cells.get(`${cellX + dx}:${cellY + dy}`) ?? [];
-        for (const candidate of nearby) {
+        const nearby = cells.get(`${cellX + dx}:${cellY + dy}`);
+        if (!nearby) continue;
+        for (let k = 0; k < nearby.length; k += 1) {
+          const candidate = nearby[k];
           if ((!group || candidate.rank < group.rank)
               && (x - candidate.x) ** 2 + (y - candidate.y) ** 2 < markerDistance ** 2) group = candidate;
         }
@@ -95,18 +139,23 @@ function groupMarkers(markers, camera, width, height) {
     }
     if (group) {
       group.members.push(marker.event);
+      if (marker.event.id === selectedId) group.hasSelected = true;
     } else {
-      const fresh = { x, y, rank: groups.length, members: [marker.event] };
+      const fresh = {
+        x, y, rank: groups.length, members: [marker.event],
+        hasSelected: marker.event.id === selectedId,
+      };
       groups.push(fresh);
       const key = `${cellX}:${cellY}`;
-      if (!cells.has(key)) cells.set(key, []);
-      cells.get(key).push(fresh);
+      const bucket = cells.get(key);
+      if (bucket) bucket.push(fresh);
+      else cells.set(key, [fresh]);
     }
   }
   return groups;
 }
 
-export function createGlobe(container, onSelect, onUnavailable) {
+export function createGlobe(container, onSelect, onUnavailable, onHover = null) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, 0.05, 25);
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
@@ -121,21 +170,40 @@ export function createGlobe(container, onSelect, onUnavailable) {
   const rotation = new THREE.Quaternion();
   const step = new THREE.Quaternion();
 
-  const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), new THREE.MeshLambertMaterial({ map: earthTexture() }));
+  const earth = new THREE.Mesh(
+    new THREE.SphereGeometry(1, 96, 64),
+    new THREE.MeshLambertMaterial({ map: earthTexture(renderer.capabilities.getMaxAnisotropy()) }),
+  );
   scene.add(earth);
-  scene.add(new THREE.AmbientLight('#e1e7ee', 1.55));
-  const light = new THREE.DirectionalLight('#e1effb', 1.65);
-  light.position.set(1, 1.8, 1.4);
+  scene.add(createAtmosphere());
+  scene.add(new THREE.AmbientLight('#dce4ec', 1.45));
+  const light = new THREE.DirectionalLight('#e8f2fc', 1.75);
+  light.position.set(1.2, 1.9, 1.5);
   scene.add(light);
 
+  const pointsGeometry = new THREE.BufferGeometry();
+  const pointsMaterial = new THREE.PointsMaterial({
+    size: 0.028,
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.72,
+    sizeAttenuation: true,
+    depthWrite: false,
+  });
+  const pointCloud = new THREE.Points(pointsGeometry, pointsMaterial);
+  scene.add(pointCloud);
+
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enablePan = false;
-  controls.enableDamping = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  controls.dampingFactor = 0.15;
+  controls.enableDamping = !reducedMotion;
+  controls.dampingFactor = 0.14;
   controls.rotateSpeed = 0.65;
-  controls.zoomSpeed = 0.7;
+  controls.zoomSpeed = 0.72;
   controls.minDistance = 1.38;
-  controls.maxDistance = 9;
+  controls.maxDistance = 8.5;
+  controls.autoRotate = false;
+  controls.autoRotateSpeed = 0.35;
 
   let width = 0;
   let height = 0;
@@ -147,9 +215,10 @@ export function createGlobe(container, onSelect, onUnavailable) {
   let unavailable = false;
   let wasRotated = false;
   let hasCenteredOnEvent = false;
+  let selectedId = null;
 
   function reset() {
-    const fitDistance = 4.05 * Math.max(1, 1 / camera.aspect);
+    const fitDistance = 3.85 * Math.max(1, 1 / camera.aspect);
     const direction = markers[0]?.position.clone() ?? geoVector(23, -16);
     destination = direction.multiplyScalar(Math.min(controls.maxDistance, fitDistance));
     scheduleFrame();
@@ -161,31 +230,47 @@ export function createGlobe(container, onSelect, onUnavailable) {
 
   function positionMarkers() {
     const visible = new Map();
-    for (const { x, y, members } of groupMarkers(markers, camera, width, height)) {
+    const groups = groupMarkers(markers, camera, width, height, selectedId);
+    const now = Date.now();
+    for (let i = 0; i < groups.length; i += 1) {
+      const { x, y, members, hasSelected } = groups[i];
       const representative = members[0];
-      const id = JSON.stringify(members.map((event) => event.id));
+      const cluster = members.length > 1;
+      const id = representative.id;
       let button = visibleButtons.get(id);
       if (!button) {
         button = document.createElement('button');
         button.type = 'button';
         button.className = 'marker';
-        button.addEventListener('click', () => onSelect(button.events, button));
+        button.addEventListener('click', () => {
+          selectedId = button.events[0]?.id ?? null;
+          positionMarkers();
+          onSelect(button.events, button);
+        });
+        button.addEventListener('mouseenter', () => onHover?.(button.events));
+        button.addEventListener('focus', () => onHover?.(button.events));
+        button.addEventListener('mouseleave', () => onHover?.(null));
+        button.addEventListener('blur', () => onHover?.(null));
         markerLayer.append(button);
       }
       button.events = members;
-      const cluster = members.length > 1;
-      const description = cluster ? `${members.length} overlapping developments` : representative.headline;
-      const age = Math.max(0, Date.now() - Date.parse(representative.published_at));
-      const size = (cluster ? 19 : 8) + Math.sqrt(representative.significance) * 1.25;
-      const alpha = Math.max(0.52, 1 - 0.48 * age / lookback);
-      button.textContent = cluster ? String(members.length) : '';
-      button.classList.toggle('marker-cluster', cluster);
-      button.title = description;
-      button.setAttribute('aria-label', description);
-      button.style.setProperty('--marker-color', categoryInfo(representative.category).color);
-      button.style.setProperty('--marker-size', `${size}px`);
-      button.style.setProperty('--marker-opacity', String(alpha));
-      button.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
+      const sigKey = `${members.length}:${hasSelected ? 1 : 0}:${lookback}`;
+      if (button.dataset.sigKey !== sigKey) {
+        button.dataset.sigKey = sigKey;
+        const description = cluster ? `${members.length} overlapping developments` : representative.headline;
+        const age = Math.max(0, now - Date.parse(representative.published_at));
+        const size = (cluster ? 18 : 8) + Math.sqrt(representative.significance) * 1.15;
+        const alpha = Math.max(0.56, 1 - 0.44 * age / lookback);
+        button.textContent = cluster ? String(members.length) : '';
+        button.classList.toggle('marker-cluster', cluster);
+        button.classList.toggle('is-selected', hasSelected);
+        button.title = description;
+        button.setAttribute('aria-label', description);
+        button.style.setProperty('--marker-color', categoryInfo(representative.category).color);
+        button.style.setProperty('--marker-size', `${size}px`);
+        button.style.setProperty('--marker-opacity', String(hasSelected ? 1 : alpha));
+      }
+      button.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%)`;
       visible.set(id, button);
     }
     for (const [id, button] of visibleButtons) {
@@ -213,6 +298,7 @@ export function createGlobe(container, onSelect, onUnavailable) {
       }
     }
     controls.update();
+    if (controls.autoRotate) scheduleFrame();
     renderer.render(scene, camera);
     positionMarkers();
   }
@@ -232,10 +318,17 @@ export function createGlobe(container, onSelect, onUnavailable) {
   });
 
   function control(action) {
+    if (action === 'spin') {
+      if (reducedMotion) return false;
+      controls.autoRotate = !controls.autoRotate;
+      if (controls.autoRotate) scheduleFrame();
+      return controls.autoRotate;
+    }
     wasRotated = true;
+    controls.autoRotate = false;
     if (action === 'reset') {
       reset();
-      return;
+      return false;
     }
     const end = destination?.clone() ?? camera.position.clone();
     if (action === 'in' || action === 'out') {
@@ -251,11 +344,13 @@ export function createGlobe(container, onSelect, onUnavailable) {
     }
     destination = end;
     scheduleFrame();
+    return false;
   }
 
   controls.addEventListener('start', () => {
     destination = undefined;
     wasRotated = true;
+    controls.autoRotate = false;
   });
   controls.addEventListener('change', scheduleFrame);
   renderer.domElement.addEventListener('keydown', (event) => {
@@ -270,6 +365,7 @@ export function createGlobe(container, onSelect, onUnavailable) {
     unavailable = true;
     controls.dispose();
     resize.disconnect();
+    pointsGeometry.dispose();
     if (pendingFrame) cancelAnimationFrame(pendingFrame);
     container.replaceChildren();
     onUnavailable();
@@ -278,10 +374,16 @@ export function createGlobe(container, onSelect, onUnavailable) {
 
   return {
     control,
-    focus(latitude, longitude) {
+    selectEvent(id) {
+      selectedId = id ?? null;
+      if (!unavailable && width && height) positionMarkers();
+    },
+    focus(latitude, longitude, id = null) {
+      if (id !== null) selectedId = id;
       if (unavailable || !Number.isFinite(latitude) || !Number.isFinite(longitude)) return;
       wasRotated = true;
-      const distance = Math.min(controls.maxDistance, Math.max(controls.minDistance * 1.45, Math.min(camera.position.length(), 2.85)));
+      controls.autoRotate = false;
+      const distance = Math.min(controls.maxDistance, Math.max(controls.minDistance * 1.45, Math.min(camera.position.length(), 2.65)));
       destination = geoVector(latitude, longitude).multiplyScalar(distance);
       scheduleFrame();
     },
@@ -292,6 +394,23 @@ export function createGlobe(container, onSelect, onUnavailable) {
         event,
         position: geoVector(event.location.latitude, event.location.longitude),
       }));
+      const positions = new Float32Array(markers.length * 3);
+      const colors = new Float32Array(markers.length * 3);
+      const color = new THREE.Color();
+      for (let i = 0; i < markers.length; i += 1) {
+        const p = markers[i].position;
+        positions[i * 3] = p.x * 1.005;
+        positions[i * 3 + 1] = p.y * 1.005;
+        positions[i * 3 + 2] = p.z * 1.005;
+        color.set(categoryInfo(markers[i].event.category).color);
+        colors[i * 3] = color.r;
+        colors[i * 3 + 1] = color.g;
+        colors[i * 3 + 2] = color.b;
+      }
+      pointsGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      pointsGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+      pointsGeometry.computeBoundingSphere();
+
       if (!hasCenteredOnEvent && markers.length && width && !wasRotated) {
         hasCenteredOnEvent = true;
         reset();
