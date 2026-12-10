@@ -19,6 +19,7 @@
         <nav class="navigation" aria-label="Intelligence">
           <a href="#overview" aria-current="location">Overview</a>
           <a href="#global-view">Global View</a>
+          <a href="#briefing-section">Briefing</a>
           <a href="#feed">Intelligence Feed</a>
         </nav>
         <button class="freshness-button" id="freshness-button" type="button" aria-expanded="false" aria-controls="source-popover">
@@ -30,27 +31,19 @@
 
     <main class="workspace" id="overview">
       <section class="introduction" aria-labelledby="page-heading">
-        <div>
+        <div class="intro-copy">
+          <span class="eyebrow">Public-source intelligence</span>
           <h1 id="page-heading">Global intelligence</h1>
+          <div class="summary-metrics" id="summary-metrics" aria-label="Active range metrics">
+            <span class="metric-pill" id="metric-total">Checking archive…</span>
+            <span class="metric-pill" id="metric-mapped">0 mapped</span>
+            <span class="metric-pill" id="metric-countries">0 jurisdictions</span>
+          </div>
         </div>
         <div class="snapshot">
           <span class="eyebrow">Latest source collection</span>
           <span id="last-collection">Checking…</span>
         </div>
-      </section>
-
-      <section class="panel global-briefing" aria-labelledby="global-briefing-title">
-        <div class="panel-heading">
-          <h2 id="global-briefing-title">Global intelligence briefing</h2>
-          <label class="briefing-period">Period
-            <select id="briefing-period">
-              <option value="daily">Daily</option>
-              <option value="weekly">Weekly</option>
-            </select>
-          </label>
-          <label class="briefing-period">Ending <input id="briefing-ending" type="date"></label>
-        </div>
-        <div id="global-briefing-content" class="briefing-content" aria-live="polite">Loading the latest briefing…</div>
       </section>
 
       <div class="filter-bar">
@@ -75,9 +68,17 @@
             <option value="60">60 and above</option>
             <option value="80">80 and above</option>
           </select></label>
+          <label>Order <select name="order" id="order-filter">
+            <option value="priority" selected>Priority score</option>
+            <option value="recent">Most recent</option>
+          </select></label>
         </form>
-        <button class="control refresh" id="refresh" type="button"><span aria-hidden="true">↻</span> Refresh</button>
+        <div class="filter-actions">
+          <button class="control" id="reset-filters" type="button" hidden>Reset filters</button>
+          <button class="control refresh" id="refresh" type="button"><span aria-hidden="true">↻</span> Refresh</button>
+        </div>
       </div>
+      <div class="active-filters" id="active-filters" aria-label="Active filters" hidden></div>
       <p class="notice" id="request-notice" role="status" hidden></p>
 
       <div class="overview-grid">
@@ -100,7 +101,7 @@
             <div class="legend" id="legend" aria-label="Map category legend"></div>
             <span class="map-credit">Natural Earth</span>
           </div>
-          <details class="mapped-list" id="geography-panel">
+          <details class="mapped-list" id="geography-panel" open>
             <summary>Geographic summary and timeline</summary>
             <div id="geo-summary" class="geo-summary"></div>
           </details>
@@ -111,15 +112,40 @@
         </section>
 
         <section class="panel briefing" aria-labelledby="briefing-title">
-          <div class="panel-heading"><h2 id="briefing-title">Priority briefing</h2></div>
+          <div class="panel-heading">
+            <h2 id="briefing-title">Priority briefing</h2>
+            <span class="subtle">Top ranked</span>
+          </div>
           <div id="briefing" class="briefing-content" aria-live="polite"><p class="empty-message">Checking published developments…</p></div>
         </section>
       </div>
 
-      <section class="panel feed" id="feed" aria-labelledby="feed-title">
+      <section class="panel global-briefing" id="briefing-section" aria-labelledby="global-briefing-title">
         <div class="panel-heading">
-          <h2 id="feed-title">Intelligence feed</h2>
-          <span class="subtle" id="feed-count" aria-live="polite">Loading</span>
+          <h2 id="global-briefing-title">Global intelligence briefing</h2>
+          <div class="briefing-controls">
+            <label class="briefing-period">Period
+              <select id="briefing-period">
+                <option value="daily">Daily</option>
+                <option value="weekly">Weekly</option>
+              </select>
+            </label>
+            <label class="briefing-period">Ending <input id="briefing-ending" type="date"></label>
+          </div>
+        </div>
+        <div id="global-briefing-content" class="briefing-content" aria-live="polite">Loading the latest briefing…</div>
+      </section>
+
+      <section class="panel feed" id="feed" aria-labelledby="feed-title">
+        <div class="panel-heading feed-heading">
+          <div class="feed-title-group">
+            <h2 id="feed-title">Intelligence feed</h2>
+            <span class="subtle" id="feed-count" aria-live="polite">Loading</span>
+          </div>
+          <label class="feed-search">
+            <span class="sr-only">Filter loaded developments</span>
+            <input id="feed-search" type="search" placeholder="Filter loaded feed…" autocomplete="off">
+          </label>
         </div>
         <div id="feed-events"><p class="empty-message">Checking published developments…</p></div>
       </section>
@@ -127,7 +153,13 @@
 
     <footer class="site-footer"><span>Phantom Strike</span><span>Public-source intelligence</span></footer>
     <dialog class="event-dialog" id="event-dialog" aria-labelledby="detail-title">
-      <div class="dialog-top"><span>INTELLIGENCE</span><button class="control icon-control" id="close-detail" type="button" aria-label="Close intelligence panel" autofocus>×</button></div>
+      <div class="dialog-top">
+        <div class="dialog-nav">
+          <button class="control icon-control" id="back-detail" type="button" aria-label="Back to previous record" hidden>←</button>
+          <span id="dialog-kicker">INTELLIGENCE</span>
+        </div>
+        <button class="control icon-control" id="close-detail" type="button" aria-label="Close intelligence panel" autofocus>×</button>
+      </div>
       <div id="event-detail" class="event-detail"></div>
     </dialog>
   </body>

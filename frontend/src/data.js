@@ -59,3 +59,7 @@ export function sourceUrl(value) {
   }
   return null;
 }
+
+export function todayUtcDate() {
+  return new Date().toISOString().slice(0, 10);
+}

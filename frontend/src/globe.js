@@ -31,13 +31,13 @@ function earthTexture() {
     if (close) context.closePath();
   };
 
-  context.fillStyle = '#14191d';
+  context.fillStyle = '#11161b';
   context.fillRect(0, 0, width, height);
   const land = feature(atlas, atlas.objects.land);
   const landFeatures = land.type === 'FeatureCollection' ? land.features : [land];
-  context.fillStyle = '#343d42';
-  context.strokeStyle = '#485155';
-  context.lineWidth = 0.9;
+  context.fillStyle = '#2e373d';
+  context.strokeStyle = '#536067';
+  context.lineWidth = 0.95;
   for (const { geometry } of landFeatures) {
     const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
     for (const polygon of polygons) {
@@ -49,14 +49,14 @@ function earthTexture() {
   }
 
   context.beginPath();
-  context.lineWidth = 0.85;
-  context.strokeStyle = '#626c70';
+  context.lineWidth = 0.8;
+  context.strokeStyle = '#606d73';
   for (const border of mesh(atlas, atlas.objects.countries, (first, second) => first !== second).coordinates) line(border);
   context.stroke();
 
   context.beginPath();
-  context.strokeStyle = 'rgba(119, 135, 145, 0.25)';
-  context.lineWidth = 0.8;
+  context.strokeStyle = 'rgba(130, 148, 160, 0.22)';
+  context.lineWidth = 0.75;
   for (let longitude = -180; longitude < 180; longitude += 15) line([[longitude, -90], [longitude, 90]]);
   for (let latitude = -75; latitude < 90; latitude += 15) line([[-180, latitude], [180, latitude]]);
   context.stroke();
@@ -278,6 +278,13 @@ export function createGlobe(container, onSelect, onUnavailable) {
 
   return {
     control,
+    focus(latitude, longitude) {
+      if (unavailable || !Number.isFinite(latitude) || !Number.isFinite(longitude)) return;
+      wasRotated = true;
+      const distance = Math.min(controls.maxDistance, Math.max(controls.minDistance * 1.45, Math.min(camera.position.length(), 2.85)));
+      destination = geoVector(latitude, longitude).multiplyScalar(distance);
+      scheduleFrame();
+    },
     setEvents(events, hours) {
       lookback = Math.max(1, hours) * hoursToMs;
       markers = [...events].sort((a, b) => b.significance - a.significance

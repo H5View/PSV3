@@ -1,14 +1,21 @@
 import './style.css';
-import { categories, categoryInfo, escapeHtml, hasCoordinates, publicationLabel, sourceUrl, timeText } from './data.js';
-import { entityLinks, openEntity, refreshBriefing, relatedEvidence, renderGeography } from './history.js';
+import {
+  categories, categoryInfo, escapeHtml, hasCoordinates, publicationLabel, sourceUrl, timeText, todayUtcDate,
+} from './data.js';
+import { entityLinks, openEntity, refreshBriefing, regionName, relatedEvidence, renderGeography } from './history.js';
 
 const select = (selector) => document.querySelector(selector);
 const filters = select('#filters');
 const dialog = select('#event-dialog');
 const detail = select('#event-detail');
+const backButton = select('#back-detail');
+const dialogKicker = select('#dialog-kicker');
 const sourcePopover = select('#source-popover');
 const freshnessButton = select('#freshness-button');
 const notice = select('#request-notice');
+const activeFiltersEl = select('#active-filters');
+const resetFiltersBtn = select('#reset-filters');
+const feedSearchInput = select('#feed-search');
 const pageSize = 100;
 const eventsById = new Map();
 let events = [];
@@ -20,6 +27,14 @@ let refreshController;
 let detailController;
 let returnFocus;
 let globe;
+let detailHistory = [];
+let currentDetail = null;
+
+const today = todayUtcDate();
+for (const id of ['#history-from', '#history-through', '#briefing-ending']) {
+  const input = select(id);
+  if (input) input.max = today;
+}
 
 for (const [id, { label }] of Object.entries(categories)) {
   select('#category-filter').add(new Option(label, id));
@@ -46,7 +61,10 @@ function timeElement(value, precision) {
 function eventMeta(event) {
   const source = event.sources[0];
   const location = event.location?.label;
-  return `${categoryLabel(event.category)}<span>${escapeHtml(location || source?.name || 'Location unavailable')}</span>`;
+  const badges = [];
+  if (event.analysis_model) badges.push('<span class="meta-badge" title="Validated local AI excerpt">AI excerpt</span>');
+  if (event.relationships?.length) badges.push(`<span class="meta-badge">${event.relationships.length} ${event.relationships.length === 1 ? 'link' : 'links'}</span>`);
+  return `${categoryLabel(event.category)}<span>${escapeHtml(location || source?.name || 'Location unavailable')}</span>${badges.join('')}`;
 }
 
 function rankedEvents(list, max = list.length) {
@@ -55,20 +73,80 @@ function rankedEvents(list, max = list.length) {
     || a.id.localeCompare(b.id)).slice(0, max);
 }
 
+function renderActiveFilters() {
+  const chips = [];
+  const { category, hours, country, start_date: from, end_date: through, min_significance: minSig, order } = filters.elements;
+  if (category.value) chips.push({ key: 'category', label: `Category: ${categoryInfo(category.value).label}` });
+  if (country.value) chips.push({ key: 'country', label: `Country: ${regionName(country.value)}` });
+  if (from.value || through.value) {
+    const range = from.value && through.value
+      ? (from.value === through.value ? from.value : `${from.value} → ${through.value}`)
+      : (from.value ? `From ${from.value}` : `Through ${through.value}`);
+    chips.push({ key: 'dates', label: `Dates: ${range}` });
+  } else if (hours.value !== '168') {
+    chips.push({ key: 'hours', label: hours.selectedOptions[0]?.textContent || `${hours.value}h` });
+  }
+  if (minSig.value !== '0') chips.push({ key: 'min_significance', label: `Score ≥ ${minSig.value}` });
+  if (order.value !== 'priority') chips.push({ key: 'order', label: 'Order: Most recent' });
+
+  const hasCustom = chips.length > 0 || feedSearchInput.value.trim() !== '';
+  resetFiltersBtn.hidden = !hasCustom;
+  activeFiltersEl.hidden = !chips.length;
+  activeFiltersEl.innerHTML = chips.map(({ key, label }) => (
+    `<button class="filter-chip" type="button" data-clear-filter="${escapeHtml(key)}">${escapeHtml(label)} <span aria-hidden="true">×</span></button>`
+  )).join('');
+}
+
 function renderFreshness(error = false) {
   const state = error ? 'unavailable' : freshness?.state ?? 'unavailable';
   const labels = { fresh: 'Sources current', stale: 'Sources delayed', unavailable: 'Source status unavailable' };
   select('#freshness-label').textContent = labels[state] ?? labels.unavailable;
   freshnessButton.dataset.state = state;
   select('#last-collection').innerHTML = timeElement(freshness?.last_collection_at);
-  sourcePopover.innerHTML = `<h2>Source freshness</h2>${error ? '<p>The latest check could not reach the published feed.</p>' : ''}${
-    freshness?.sources.length
-      ? `<ul>${freshness.sources.map((source) => `<li><span>${escapeHtml(source.name)}${source.rolling_feed ? ' · Rolling feed' : ' · Dated archive'}</span><span>${timeElement(source.last_success_at)} · ${escapeHtml(labels[source.state] ?? labels.unavailable)}</span></li>`).join('')}</ul>`
-      : '<p>Source collection times will appear here when available.</p>'
-  }${freshness ? '<p>Freshness follows the collection schedule for each source. Rolling feeds retain only their latest provider snapshot.</p>' : ''}`;
+
+  const sources = freshness?.sources ?? [];
+  const counts = { fresh: 0, stale: 0, unavailable: 0 };
+  for (const source of sources) counts[source.state] = (counts[source.state] ?? 0) + 1;
+
+  sourcePopover.innerHTML = `<div class="popover-head">
+      <h2>Source freshness</h2>
+      ${sources.length ? `<p class="popover-counts">${counts.fresh} current · ${counts.stale} delayed · ${counts.unavailable} unavailable</p>` : ''}
+    </div>
+    ${error ? '<p class="popover-note">The latest check could not reach the published feed.</p>' : ''}
+    ${sources.length
+      ? `<ul class="popover-list">${sources.map((source) => `<li>
+          <div class="popover-row-top">
+            <span>${escapeHtml(source.name)}</span>
+            <span class="coverage-badge ${source.rolling_feed ? 'is-rolling' : 'is-archive'}">${source.rolling_feed ? 'Rolling feed' : 'Dated archive'}</span>
+          </div>
+          <span class="popover-row-meta">${timeElement(source.last_success_at)} · ${escapeHtml(labels[source.state] ?? labels.unavailable)}</span>
+        </li>`).join('')}</ul>`
+      : '<p class="popover-note">Source collection times will appear here when available.</p>'}
+    ${freshness ? '<p class="popover-note">Freshness follows the collection schedule for each source. Rolling feeds retain only their latest provider snapshot.</p>' : ''}`;
+}
+
+function filteredFeedEvents() {
+  const term = feedSearchInput.value.trim().toLowerCase();
+  const order = filters.elements.order.value;
+  const ordered = order === 'recent'
+    ? [...events].sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at) || b.significance - a.significance || a.id.localeCompare(b.id))
+    : rankedEvents(events);
+  if (!term) return ordered;
+  return ordered.filter((event) => {
+    const haystack = [
+      event.headline,
+      event.summary,
+      event.location?.label,
+      ...(event.sources ?? []).map((s) => s.name),
+      ...(event.organizations ?? []),
+      ...(event.countries ?? []).map(regionName),
+    ].filter(Boolean).join(' ').toLowerCase();
+    return haystack.includes(term);
+  });
 }
 
 function renderEvents(availability = 'ready') {
+  renderActiveFilters();
   const briefing = select('#briefing');
   const feed = select('#feed-events');
   const mapped = mappedEvents;
@@ -76,10 +154,17 @@ function renderEvents(availability = 'ready') {
   mappedList.hidden = !mapped.length;
   select('#mapped-events').innerHTML = rankedEvents(mapped).map((event) => detailButton(event)).join('');
   select('#map-count').textContent = `${mapped.length} mapped${mapTruncated ? ' · narrow filters to see more' : ''}`;
+  const mappedMetric = select('#metric-mapped');
+  if (mappedMetric) mappedMetric.textContent = `${mapped.length}${mapTruncated ? '+' : ''} mapped`;
   globe?.setEvents(mapped, mapHours());
-  select('#feed-count').textContent = nextOffset === null
-    ? `${events.length} ${events.length === 1 ? 'development' : 'developments'}`
-    : `${events.length} shown`;
+
+  const visibleFeed = filteredFeedEvents();
+  const searchActive = feedSearchInput.value.trim() !== '';
+  select('#feed-count').textContent = searchActive
+    ? `${visibleFeed.length} matching of ${events.length} loaded`
+    : (nextOffset === null
+      ? `${events.length} ${events.length === 1 ? 'development' : 'developments'}`
+      : `${events.length} loaded · more available`);
 
   if (!events.length) {
     const neverPublished = freshness?.state === 'unavailable' && !freshness.last_collection_at;
@@ -101,11 +186,17 @@ function renderEvents(availability = 'ready') {
       <span class="brief-top">${categoryLabel(event.category)}<span class="score" title="Significance ${event.significance} of 100">${event.significance}<span> / 100</span></span></span>
       <span class="brief-title">${escapeHtml(event.headline)}</span>
       <span class="brief-summary">${escapeHtml(event.summary)}</span>
-      <span class="brief-time">${publicationLabel(event.published_precision)} ${timeElement(event.published_at, event.published_precision)}</span>
+      <span class="brief-time">${escapeHtml(event.sources[0]?.name ?? '')} · ${publicationLabel(event.published_precision)} ${timeElement(event.published_at, event.published_precision)}</span>
     </button></li>`).join('')}</ol>`;
 
-  const recent = [...events].sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at) || a.id.localeCompare(b.id));
-  feed.innerHTML = `<ul class="feed-list">${recent.map((event) => `<li>${detailButton(event, true)}</li>`).join('')}</ul>${
+  if (!visibleFeed.length) {
+    feed.innerHTML = `<p class="empty-message">No loaded developments match “${escapeHtml(feedSearchInput.value.trim())}”.</p>${
+      nextOffset === null ? '' : '<div class="feed-actions"><button class="control" id="more-events" type="button">Load more developments</button></div>'
+    }`;
+    return;
+  }
+
+  feed.innerHTML = `<ul class="feed-list">${visibleFeed.map((event) => `<li>${detailButton(event, true)}</li>`).join('')}</ul>${
     nextOffset === null ? '' : '<div class="feed-actions"><button class="control" id="more-events" type="button">Load more developments</button></div>'
   }`;
 }
@@ -133,12 +224,15 @@ async function refreshEvents({ changeFilters = false, append = false, background
   if (append && nextOffset === null) return;
   const fromDate = filters.elements.start_date.value;
   const throughDate = filters.elements.end_date.value;
-  const todayUtc = new Date().toISOString().slice(0, 10);
-  if ((fromDate && throughDate && fromDate > throughDate) || (throughDate && throughDate > todayUtc) || (fromDate && fromDate > todayUtc)) {
+  const currentToday = todayUtcDate();
+  if ((fromDate && throughDate && fromDate > throughDate) || (throughDate && throughDate > currentToday) || (fromDate && fromDate > currentToday)) {
     notice.textContent = 'Historical dates must be ordered and cannot extend past today (UTC).';
     notice.hidden = false;
     return;
   }
+  filters.elements.hours.disabled = Boolean(fromDate || throughDate);
+  renderActiveFilters();
+
   refreshController?.abort();
   const controller = new AbortController();
   refreshController = controller;
@@ -156,7 +250,10 @@ async function refreshEvents({ changeFilters = false, append = false, background
   query.set('limit', String(pageSize));
   query.set('offset', String(offset));
   select('#refresh').disabled = true;
-  if (append) select('#more-events').disabled = true;
+  if (append) {
+    const moreBtn = select('#more-events');
+    if (moreBtn) moreBtn.disabled = true;
+  }
 
   try {
     const mapQuery = new URLSearchParams(query);
@@ -165,15 +262,22 @@ async function refreshEvents({ changeFilters = false, append = false, background
     mapQuery.set('mapped_only', 'true');
     const load = async (params) => {
       const response = await fetch(`/api/events?${params}`, { signal: controller.signal, cache: 'no-cache' });
-      if (!response.ok) throw new Error('Feed unavailable');
+      if (!response.ok) {
+        const err = new Error(response.status === 422 ? 'Invalid filter parameters' : 'Feed unavailable');
+        err.status = response.status;
+        throw err;
+      }
       return response.json();
     };
     const summarize = async () => {
       const response = await fetch(`/api/geography?${query}`, { signal: controller.signal, cache: 'no-cache' });
       return response.ok ? response.json() : null;
     };
-    const [result, mapResult, geography] = await Promise.all([load(query), append ? null : load(mapQuery),
-      append ? null : summarize().catch(() => null)]);
+    const [result, mapResult, geography] = await Promise.all([
+      load(query),
+      append ? null : load(mapQuery),
+      append ? null : summarize().catch(() => null),
+    ]);
     if (controller.signal.aborted) return;
     const previousEvents = new Map(events.map((event) => [event.id, event]));
     const previousOffset = nextOffset;
@@ -188,7 +292,14 @@ async function refreshEvents({ changeFilters = false, append = false, background
       mapTruncated = mapResult.next_offset !== null;
       for (const event of mappedEvents) eventsById.set(event.id, event);
     }
-    if (geography) renderGeography(geography);
+    if (geography) {
+      renderGeography(geography, {
+        activeCategory: filters.elements.category.value,
+        activeCountry: filters.elements.country.value,
+        activeFrom: fromDate,
+        activeThrough: throughDate,
+      });
+    }
     freshness = result.freshness;
     renderFreshness();
     const delayed = freshness.state === 'stale';
@@ -209,6 +320,12 @@ async function refreshEvents({ changeFilters = false, append = false, background
     }
   } catch (error) {
     if (controller.signal.aborted) return;
+    if (error?.status === 422) {
+      notice.textContent = 'Check filter selections. Historical dates must be ordered and current or past.';
+      notice.hidden = false;
+      renderEvents('ready');
+      return;
+    }
     renderFreshness(true);
     notice.textContent = events.length
       ? 'The latest feed check failed. Showing previously loaded developments.'
@@ -251,16 +368,20 @@ function eventDetails(event) {
   }).join('');
   const entities = entityLinks(event);
   const factors = (event.score_factors ?? []).map(({ criterion, points }) =>
-    `<li>${escapeHtml(criterion)} · ${escapeHtml(points)} points</li>`).join('');
+    `<li><span>${escapeHtml(criterion)}</span><span class="factor-points">${points >= 0 ? '+' : ''}${escapeHtml(points)} pts</span></li>`).join('');
   const analysisSource = event.sources.find((source) => source.source_id === event.analysis_source_id);
   const location = event.location;
   const precisionLabels = { exact: 'provider-reported point', regional: 'regional accuracy', country: 'country-level coverage' };
   const precision = precisionLabels[location?.precision];
   const locale = location ? `${escapeHtml(location.label)}${precision ? ` (${escapeHtml(precision)})` : ''}` : 'Unavailable';
   const coords = hasCoordinates(event) ? ` · ${location.latitude.toFixed(2)}°, ${location.longitude.toFixed(2)}°` : '';
+  const locateBtn = hasCoordinates(event)
+    ? `<button class="control locate-btn" type="button" data-focus-event="${escapeHtml(event.id)}">Center on Global View</button>`
+    : '';
   const interpretation = [event.why_it_matters ? `<h4>Why it matters</h4><p>${escapeHtml(event.why_it_matters)}</p>` : '', event.analysis ? `<h4>Analysis</h4><p>${escapeHtml(event.analysis)}</p>` : ''].join('');
   return `<div class="detail-meta">${categoryLabel(event.category)}<span class="score">${event.significance}<span> / 100 significance</span></span></div>
     <h2 id="detail-title" tabindex="-1">${escapeHtml(event.headline)}</h2>
+    ${locateBtn ? `<div class="detail-actions">${locateBtn}</div>` : ''}
     ${detailSection('Source summary', `<p>${escapeHtml(event.summary)}</p>`)}
     ${detailSection(event.analysis_model ? 'AI interpretation' : 'Interpretation', interpretation
       ? `${event.analysis_model ? `<p class="subtle">Generated with ${escapeHtml(event.analysis_model)}${analysisSource ? ` from ${escapeHtml(analysisSource.name)}` : ''}</p>` : ''}${interpretation}`
@@ -272,19 +393,29 @@ function eventDetails(event) {
       <dt>Collected</dt><dd>${timeElement(event.collected_at)}</dd>
       <dt>Updated</dt><dd>${timeElement(event.updated_at)}</dd>
       ${event.organizations.length ? `<dt>Organizations</dt><dd>${escapeHtml(event.organizations.join(', '))}</dd>` : ''}
-      ${event.countries.length ? `<dt>Countries</dt><dd>${escapeHtml(event.countries.join(', '))}</dd>` : ''}
+      ${event.countries.length ? `<dt>Countries</dt><dd>${escapeHtml(event.countries.map(regionName).join(', '))}</dd>` : ''}
     </dl>`)}
-    ${factors ? detailSection('Significance criteria', `<ul>${factors}</ul>`) : ''}
+    ${factors ? detailSection('Significance criteria', `<ul class="factor-list">${factors}</ul>`) : ''}
     ${detailSection('Original sources', `<ul class="detail-sources">${sources}</ul>`)}
     ${entities ? detailSection('Connected entities', `<ul class="detail-links">${entities}</ul>`) : ''}
     ${detailSection('Related developments', relationships ? `<ul class="detail-links">${relationships}</ul>` : '<p class="subtle">No linked developments have been published.</p>')}`;
 }
 
-function showDetails(html, trigger) {
+function showDetails(html, trigger, { kicker = 'INTELLIGENCE', pushHistory = false } = {}) {
+  const fromInsideDialog = Boolean(trigger?.closest?.('#event-dialog'));
   if (!dialog.open) {
+    detailHistory = [];
+    currentDetail = null;
     returnFocus = trigger || document.activeElement;
     dialog.showModal();
+  } else if (pushHistory && currentDetail && fromInsideDialog) {
+    detailHistory.push(currentDetail);
+  } else if (!fromInsideDialog) {
+    detailHistory = [];
   }
+  currentDetail = { html, kicker };
+  dialogKicker.textContent = kicker;
+  backButton.hidden = detailHistory.length === 0;
   detail.innerHTML = html;
   detail.scrollTop = 0;
   select('#detail-title').focus({ preventScroll: true });
@@ -292,24 +423,29 @@ function showDetails(html, trigger) {
 
 async function openEvent(id, trigger) {
   detailController?.abort();
+  const pushHistory = Boolean(trigger?.closest?.('#event-dialog'));
   let event = eventsById.get(id);
   if (event) {
-    showDetails(eventDetails(event), trigger);
+    showDetails(eventDetails(event), trigger, { kicker: 'INTELLIGENCE', pushHistory });
     return;
   }
   const controller = new AbortController();
   detailController = controller;
-  showDetails('<h2 id="detail-title" tabindex="-1">Intelligence record</h2><p role="status">Loading development…</p>', trigger);
+  showDetails('<h2 id="detail-title" tabindex="-1">Intelligence record</h2><p role="status">Loading development…</p>', trigger, {
+    kicker: 'INTELLIGENCE', pushHistory,
+  });
   try {
     const response = await fetch(`/api/events/${encodeURIComponent(id)}`, { signal: controller.signal });
     if (!response.ok) throw new Error('Event unavailable');
     event = await response.json();
     if (!controller.signal.aborted) {
       eventsById.set(event.id, event);
-      showDetails(eventDetails(event), trigger);
+      showDetails(eventDetails(event), trigger, { kicker: 'INTELLIGENCE', pushHistory: false });
     }
-  } catch (error) {
-    if (!controller.signal.aborted) showDetails('<h2 id="detail-title" tabindex="-1">Development unavailable</h2><p>This record could not be loaded.</p>', trigger);
+  } catch {
+    if (!controller.signal.aborted) showDetails('<h2 id="detail-title" tabindex="-1">Development unavailable</h2><p>This record could not be loaded.</p>', trigger, {
+      kicker: 'INTELLIGENCE', pushHistory: false,
+    });
   }
 }
 
@@ -319,7 +455,9 @@ function openMarker(members, trigger) {
     return;
   }
   detailController?.abort();
-  showDetails(`<h2 id="detail-title" tabindex="-1">${members.length} developments</h2><p class="subtle">These source locations overlap at this zoom level.</p><div class="cluster-events">${rankedEvents(members).map((event) => detailButton(event)).join('')}</div>`, trigger);
+  showDetails(`<h2 id="detail-title" tabindex="-1">${members.length} developments</h2><p class="subtle">These source locations overlap at this zoom level.</p><div class="cluster-events">${rankedEvents(members).map((event) => detailButton(event)).join('')}</div>`, trigger, {
+    kicker: 'CLUSTER',
+  });
 }
 
 function toggleFreshness(open) {
@@ -327,14 +465,41 @@ function toggleFreshness(open) {
   freshnessButton.setAttribute('aria-expanded', String(open));
 }
 
+function resetAllFilters() {
+  filters.elements.category.value = '';
+  filters.elements.hours.value = '168';
+  filters.elements.hours.disabled = false;
+  filters.elements.country.value = '';
+  filters.elements.start_date.value = '';
+  filters.elements.end_date.value = '';
+  filters.elements.min_significance.value = '0';
+  filters.elements.order.value = 'priority';
+  feedSearchInput.value = '';
+  refreshEvents({ changeFilters: true });
+}
+
 filters.addEventListener('change', () => refreshEvents({ changeFilters: true }));
 filters.addEventListener('submit', (event) => event.preventDefault());
-select('#briefing-period').addEventListener('change', refreshBriefing);
-select('#briefing-ending').addEventListener('change', refreshBriefing);
-select('#refresh').addEventListener('click', () => { refreshEvents(); refreshBriefing(); });
+feedSearchInput.addEventListener('input', () => renderEvents());
+resetFiltersBtn.addEventListener('click', resetAllFilters);
+select('#briefing-period').addEventListener('change', () => refreshBriefing());
+select('#briefing-ending').addEventListener('change', () => refreshBriefing());
+select('#refresh').addEventListener('click', () => { refreshEvents(); refreshBriefing({ noCache: true }); });
 select('#close-detail').addEventListener('click', () => dialog.close());
+backButton.addEventListener('click', () => {
+  const previous = detailHistory.pop();
+  if (!previous) return;
+  currentDetail = previous;
+  dialogKicker.textContent = previous.kicker;
+  backButton.hidden = detailHistory.length === 0;
+  detail.innerHTML = previous.html;
+  detail.scrollTop = 0;
+  select('#detail-title')?.focus({ preventScroll: true });
+});
 dialog.addEventListener('close', () => {
   detailController?.abort();
+  detailHistory = [];
+  currentDetail = null;
   if (returnFocus?.isConnected) returnFocus.focus();
   else select('#map-title').closest('section').querySelector('summary')?.focus();
 });
@@ -351,17 +516,64 @@ document.addEventListener('keydown', (event) => {
   }
 });
 document.addEventListener('click', (event) => {
+  const focusBtn = event.target.closest('button[data-focus-event]');
+  if (focusBtn) {
+    const target = eventsById.get(focusBtn.dataset.focusEvent);
+    if (target && hasCoordinates(target)) {
+      dialog.close();
+      select('#global-view')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
+      globe?.focus(target.location.latitude, target.location.longitude);
+    }
+    return;
+  }
   const button = event.target.closest('button[data-event-id]');
   if (button) openEvent(button.dataset.eventId, button);
   const entity = event.target.closest('button[data-entity]');
   if (entity) openEntity(entity, showDetails);
+
+  const chip = event.target.closest('button[data-clear-filter]');
+  if (chip) {
+    const key = chip.dataset.clearFilter;
+    if (key === 'dates') {
+      filters.elements.start_date.value = '';
+      filters.elements.end_date.value = '';
+      filters.elements.hours.disabled = false;
+    } else if (key === 'hours') {
+      filters.elements.hours.value = '168';
+    } else if (key === 'min_significance') {
+      filters.elements.min_significance.value = '0';
+    } else if (key === 'order') {
+      filters.elements.order.value = 'priority';
+    } else if (filters.elements[key]) {
+      filters.elements[key].value = '';
+    }
+    refreshEvents({ changeFilters: true });
+    return;
+  }
+
+  const filterCat = event.target.closest('button[data-filter-category]');
+  if (filterCat) {
+    const nextCat = filters.elements.category.value === filterCat.dataset.filterCategory ? '' : filterCat.dataset.filterCategory;
+    filters.elements.category.value = nextCat;
+    refreshEvents({ changeFilters: true });
+    return;
+  }
+
   const country = event.target.closest('button[data-country]');
   const day = event.target.closest('button[data-timeline-day]');
   const clear = event.target.closest('#clear-history');
-  if (country) filters.elements.country.value = country.dataset.country;
-  if (day || clear) {
-    filters.elements.start_date.value = day?.dataset.timelineDay ?? '';
-    filters.elements.end_date.value = day?.dataset.timelineDay ?? '';
+  if (country) {
+    filters.elements.country.value = filters.elements.country.value === country.dataset.country ? '' : country.dataset.country;
+  }
+  if (day) {
+    const sameDay = filters.elements.start_date.value === day.dataset.timelineDay
+      && filters.elements.end_date.value === day.dataset.timelineDay;
+    filters.elements.start_date.value = sameDay ? '' : day.dataset.timelineDay;
+    filters.elements.end_date.value = sameDay ? '' : day.dataset.timelineDay;
+  }
+  if (clear) {
+    filters.elements.start_date.value = '';
+    filters.elements.end_date.value = '';
   }
   if (country || day || clear) refreshEvents({ changeFilters: true });
   if (event.target.closest('#more-events')) refreshEvents({ append: true });

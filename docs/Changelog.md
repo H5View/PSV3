@@ -1,5 +1,11 @@
 # Development Changelog
 
+## 2026-12-10 — Phase IV
+
+- Refined the Global View dashboard layout, hero range summary metrics, unified `36px` filter controls, active filter chips, reset action, and server-backed feed ordering (`priority` / `recent`) with loaded-feed search.
+- Added scrollable source freshness popovers with `Rolling feed` vs `Dated archive` coverage badges, interactive category/country/timeline breakdowns, globe focus-on-event, and detail-drawer back-navigation across entity networks and related records.
+- Added summary cards to the loopback engine status interface and verified the production bundle in headless Chrome 159 alongside the 35-test Python suite. See [Phase IV Verification](Phase%20IV%20Verification.md).
+
 ## 2026-12-10 — Phase III
 
 - Expanded the catalog to 30 default official integrations and one opt-in SEC EDGAR adapter (`PS_SEC_CONTACT`), covering diplomacy, legislation, federal contracts, Treasury auctions, macroeconomic indicators, energy, climate, space weather, and scientific publications.

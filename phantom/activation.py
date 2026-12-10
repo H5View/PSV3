@@ -129,20 +129,47 @@ STATUS_PAGE = b"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Phantom Strike | Engine status</title>
 <style>
-body{background:#111315;color:#e9ebed;font:16px system-ui,sans-serif;max-width:880px;margin:60px auto;padding:0 24px}
-h1{font-weight:550;letter-spacing:-.035em}p{color:#a9b2bc}pre{background:#191c20;padding:20px;border:1px solid #353a40;
-border-radius:6px;overflow:auto;tab-size:2;min-height:10rem;font:14px/1.55 ui-monospace,monospace}
+body{background:#111315;color:#e9ebed;font:16px system-ui,sans-serif;max-width:920px;margin:48px auto;padding:0 24px}
+h1{font-weight:600;letter-spacing:-.035em;margin:0 0 8px}p{color:#a9b2bc;margin:0 0 18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:16px}
+.card{background:#171a1e;border:1px solid #2e333a;border-radius:6px;padding:12px 14px}
+.card span{display:block;color:#9aa3ae;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.card strong{font:600 18px/1.2 ui-monospace,monospace}
+pre{background:#191c20;padding:18px;border:1px solid #353a40;border-radius:6px;overflow:auto;tab-size:2;min-height:10rem;font:13px/1.55 ui-monospace,monospace}
 </style></head><body><h1>Phantom Strike engine status</h1><p id="state" role="status">Connecting to the local worker</p>
+<div class="cards" id="cards" hidden></div>
 <pre id="snapshot" tabindex="0"></pre><script src="/status.js" defer></script></body></html>"""
 
 STATUS_SCRIPT = b"""const state = document.getElementById('state');
+const cards = document.getElementById('cards');
 const snapshot = document.getElementById('snapshot');
+function addCard(label, value) {
+  const el = document.createElement('div');
+  el.className = 'card';
+  const name = document.createElement('span');
+  name.textContent = label;
+  const strong = document.createElement('strong');
+  strong.textContent = String(value);
+  el.append(name, strong);
+  return el;
+}
 async function refresh() {
   try {
     const response = await fetch('/api/status', {cache: 'no-store'});
     if (!response.ok) throw new Error('Status unavailable');
     const payload = await response.json();
     state.textContent = `Worker phase: ${payload.phase}`;
+    const q = payload.queue || {};
+    const ops = payload.operations || {};
+    const pending = Object.values(ops.destinations || {}).reduce((acc, d) => acc + (d.pending_events || 0), 0);
+    cards.replaceChildren(
+      addCard('Observations', q.observations ?? 0),
+      addCard('Unified events', q.unified_events ?? 0),
+      addCard('Enriched', q.enriched ?? 0),
+      addCard('Pending publish', pending),
+      addCard('Alerts', (ops.alerts || []).length),
+    );
+    cards.hidden = false;
     snapshot.textContent = JSON.stringify(payload, null, 2);
   } catch {
     state.textContent = 'Local worker is unreachable. The last status is shown below.';

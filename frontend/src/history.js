@@ -1,4 +1,4 @@
-import { categoryInfo, escapeHtml, publicationLabel, sourceUrl, timeText } from './data.js';
+import { categoryInfo, escapeHtml, publicationLabel, sourceUrl, timeText, todayUtcDate } from './data.js';
 
 const select = (name) => document.querySelector(name);
 const countries = new Map();
@@ -9,66 +9,110 @@ export function regionName(code) {
   try { return countryNames.of(code) || code; } catch { return code; }
 }
 
-export function renderGeography(summary) {
+export function renderGeography(summary, { activeCategory = '', activeCountry = '', activeFrom = '', activeThrough = '' } = {}) {
   const filter = select('#country-filter');
-  const active = filter.value;
+  const active = filter.value || activeCountry;
   for (const country of summary.countries) countries.set(country.code, regionName(country.code));
   if (active && !countries.has(active)) countries.set(active, regionName(active));
   const options = [...countries].sort((left, right) => left[1].localeCompare(right[1]));
   filter.replaceChildren(new Option('All countries', ''), ...options.map(([code, name]) => new Option(name, code)));
   filter.value = active;
-  const areas = summary.countries.slice(0, 12).map(({ code, events, mapped }) =>
-    `<li><button class="text-button" type="button" data-country="${escapeHtml(code)}">${escapeHtml(regionName(code))}</button>
-      <span>${events} developments · ${mapped} mapped</span></li>`).join('');
+
+  const totalMetric = select('#metric-total');
+  const countryMetric = select('#metric-countries');
+  if (totalMetric) totalMetric.textContent = `${summary.total} ${summary.total === 1 ? 'development' : 'developments'}`;
+  if (countryMetric) {
+    const count = summary.countries.length;
+    countryMetric.textContent = `${count} ${count === 1 ? 'jurisdiction' : 'jurisdictions'}`;
+  }
+
+  const categoryEntries = Object.entries(summary.categories ?? {}).sort(([, a], [, b]) => b - a);
+  const categoryBreakdown = categoryEntries.length
+    ? `<div class="geo-categories" aria-label="Category breakdown">${categoryEntries.map(([cat, count]) => {
+      const info = categoryInfo(cat);
+      const selected = activeCategory === cat;
+      return `<button class="geo-chip${selected ? ' is-active' : ''}" type="button" data-filter-category="${escapeHtml(cat)}" aria-pressed="${selected}"><span class="category-dot category-${escapeHtml(cat)}" aria-hidden="true"></span><span>${escapeHtml(info.label)}</span><strong>${count}</strong></button>`;
+    }).join('')}</div>`
+    : '';
+
+  const maxCountry = Math.max(1, ...summary.countries.slice(0, 10).map((c) => c.events));
+  const areas = summary.countries.slice(0, 10).map(({ code, events, mapped }) => {
+    const selected = active === code;
+    return `<li><button class="text-button geo-country-btn${selected ? ' is-active' : ''}" type="button" data-country="${escapeHtml(code)}" aria-pressed="${selected}">${escapeHtml(regionName(code))}</button>
+      <span class="geo-bar-wrap"><span class="geo-bar" style="--share:${events / maxCountry}"></span></span>
+      <span class="geo-counts">${events} · ${mapped} mapped</span></li>`;
+  }).join('');
+
   const days = summary.timeline.slice(-45);
-  const maximum = Math.max(1, ...days.map(day => day.events));
-  const timeline = days.map(({ date, events }) => `<button class="timeline-day" type="button"
-    data-timeline-day="${escapeHtml(date)}" aria-label="${escapeHtml(date)}, ${events} developments"
-    title="${escapeHtml(date)} · ${events} developments"><span style="--volume:${events / maximum}"></span></button>`).join('');
-  select('#geo-summary').innerHTML = `<p>${summary.total} developments in the selected range</p>
+  const maximum = Math.max(1, ...days.map((day) => day.events));
+  const timeline = days.map(({ date, events }) => {
+    const selected = activeFrom === date && activeThrough === date;
+    return `<button class="timeline-day${selected ? ' is-active' : ''}" type="button"
+      data-timeline-day="${escapeHtml(date)}" aria-pressed="${selected}" aria-label="${escapeHtml(date)}, ${events} developments"
+      title="${escapeHtml(date)} · ${events} developments"><span style="--volume:${events / maximum}"></span></button>`;
+  }).join('');
+  const hasDates = Boolean(activeFrom || activeThrough);
+
+  select('#geo-summary').innerHTML = `<div class="geo-header">
+      <p><strong>${summary.total}</strong> ${summary.total === 1 ? 'development' : 'developments'} in range</p>
+      ${hasDates ? '<button class="text-button" type="button" id="clear-history">Clear dates</button>' : ''}
+    </div>
+    ${categoryBreakdown}
     ${areas ? `<ul class="geo-countries">${areas}</ul>` : '<p class="subtle">No explicit country attribution in this range.</p>'}
     ${timeline ? `<div class="event-timeline" aria-label="Developments by day">${timeline}</div>
-      <p class="subtle">${escapeHtml(days[0].date)} to ${escapeHtml(days.at(-1).date)} · Select a day to explore</p>` : ''}
-    <button class="text-button" type="button" id="clear-history">Clear historical dates</button>`;
+      <p class="subtle geo-range-note">${escapeHtml(days[0].date)} to ${escapeHtml(days.at(-1).date)} · Select a bar to filter by UTC day</p>` : ''}`;
 }
 
-export async function refreshBriefing() {
+export async function refreshBriefing({ noCache = false } = {}) {
+  const panel = select('#global-briefing-content');
+  const period = select('#briefing-period').value;
+  const endingInput = select('#briefing-ending');
+  const today = todayUtcDate();
+  endingInput.max = today;
+  const ending = endingInput.value;
+  if (ending && (ending > today || ending < '1900-01-08')) {
+    panel.innerHTML = '<p class="empty-message">Select a briefing date between 1900-01-08 and today (UTC).</p>';
+    return;
+  }
   briefingController?.abort();
   const controller = new AbortController();
   briefingController = controller;
-  const panel = select('#global-briefing-content');
-  const period = select('#briefing-period').value;
-  const ending = select('#briefing-ending').value;
   const query = ending ? `?${new URLSearchParams({ ending })}` : '';
   try {
-    const response = await fetch(`/api/briefings/${period}${query}`, { signal: controller.signal });
+    const response = await fetch(`/api/briefings/${period}${query}`, {
+      signal: controller.signal,
+      cache: noCache ? 'no-cache' : 'default',
+    });
     if (!response.ok) throw new Error('Briefing unavailable');
     const result = await response.json();
     if (controller.signal.aborted) return;
     const change = result.total - result.previous_total;
     const shifts = Object.entries(result.category_changes).filter(([, count]) => count)
       .sort(([, a], [, b]) => Math.abs(b) - Math.abs(a)).slice(0, 4)
-      .map(([category, count]) => `${escapeHtml(categoryInfo(category).label)} ${count > 0 ? '+' : ''}${count}`);
-    const cards = result.developments.map(item => briefingCard(item)).join('');
-    panel.innerHTML = `<p class="briefing-window">${escapeHtml(timeText(result.from))} through ${escapeHtml(timeText(result.to))}
-      ${result.partial ? ' · In progress' : ''}</p>
-      <p><strong>What changed</strong> ${result.total} developments · ${change >= 0 ? '+' : ''}${change} vs the previous period
-      ${shifts.length ? ` · ${shifts.join(' · ')}` : ''}</p>
+      .map(([category, count]) => `<span class="shift-pill">${escapeHtml(categoryInfo(category).label)} ${count > 0 ? '+' : ''}${count}</span>`);
+    const cards = result.developments.map((item) => briefingCard(item)).join('');
+    panel.innerHTML = `<div class="briefing-summary-bar">
+        <p class="briefing-window">${escapeHtml(timeText(result.from))} through ${escapeHtml(timeText(result.to))}${result.partial ? ' <span class="badge-inline">In progress</span>' : ''}</p>
+        <p class="briefing-deltas"><strong>What changed</strong> <span>${result.total} developments</span> <span class="delta-badge ${change > 0 ? 'is-up' : change < 0 ? 'is-down' : ''}">${change >= 0 ? '+' : ''}${change} vs prior ${escapeHtml(period === 'daily' ? 'day' : 'week')}</span>${shifts.join('')}</p>
+      </div>
       ${cards ? `<div class="briefing-cards">${cards}</div>` : '<p class="subtle">No published developments in this period.</p>'}`;
   } catch {
-    if (!controller.signal.aborted) panel.textContent = 'The briefing is temporarily unavailable.';
+    if (!controller.signal.aborted) panel.innerHTML = '<p class="empty-message">The briefing is temporarily unavailable.</p>';
   }
 }
 
 function briefingCard(item) {
   const priority = [...item.factors].sort((a, b) => b.points - a.points)[0];
   return `<article class="briefing-card">
-    <button class="text-button" type="button" data-event-id="${escapeHtml(item.id)}">${escapeHtml(item.headline)}</button>
+    <div class="briefing-card-top">
+      <span class="score" title="Significance ${item.significance} of 100">${item.significance}<span> / 100</span></span>
+      ${priority ? `<span class="subtle">${escapeHtml(priority.criterion)}</span>` : ''}
+    </div>
+    <button class="text-button briefing-card-title" type="button" data-event-id="${escapeHtml(item.id)}">${escapeHtml(item.headline)}</button>
     <p>${escapeHtml(item.facts)}</p>
-    <p class="subtle">Priority ${item.significance}/100${priority ? ` · ${escapeHtml(priority.criterion)}` : ''}</p>
-    ${item.analysis ? `<p><strong>AI analysis</strong> ${escapeHtml(item.analysis)}</p>` : ''}
-    ${item.links.length ? `<p><strong>Connections</strong> ${item.links.length} evidence-backed links</p>` : ''}
-    <p><strong>Follow-up</strong> ${escapeHtml(item.follow_up)}</p>
+    ${item.analysis ? `<p class="briefing-ai"><strong>AI analysis${item.analysis_model ? ` · ${escapeHtml(item.analysis_model)}` : ''}</strong> ${escapeHtml(item.analysis)}</p>` : ''}
+    ${item.links.length ? `<p class="subtle"><strong>Connections</strong> ${item.links.length} evidence-backed ${item.links.length === 1 ? 'link' : 'links'}</p>` : ''}
+    <p class="briefing-followup"><strong>Follow-up</strong> ${escapeHtml(item.follow_up)}</p>
     <div class="briefing-sources">${item.sources.map((source) => {
       const url = sourceUrl(source.url);
       return url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.name)} ↗</a>` : '';
@@ -78,8 +122,8 @@ function briefingCard(item) {
 export function entityLinks(event) {
   return (event.entities ?? []).map((entity) => `<li><button type="button" class="text-button"
     data-entity="${escapeHtml(entity.id)}" data-entity-label="${escapeHtml(entity.kind === 'country'
-      ? regionName(entity.label) : entity.label)}">${escapeHtml(entity.kind === 'country' ? regionName(entity.label) : entity.label)}</button>
-    <span class="subtle">${escapeHtml(entity.role)} · ${escapeHtml(entity.status)}</span></li>`).join('');
+      ? regionName(entity.label) : entity.label)}" data-entity-kind="${escapeHtml(entity.kind)}">${escapeHtml(entity.kind === 'country' ? regionName(entity.label) : entity.label)}</button>
+    <span class="subtle">${escapeHtml(entity.kind)} · ${escapeHtml(entity.role)} · ${escapeHtml(entity.status)}</span></li>`).join('');
 }
 
 export function relatedEvidence(link) {
@@ -96,10 +140,15 @@ export async function openEntity(button, showDetails) {
     if (!response.ok) throw new Error('Associated developments unavailable');
     const { events } = await response.json();
     if (!button.isConnected || !button.closest('dialog')?.open) return;
-    showDetails(`<h2 id="detail-title" tabindex="-1">${escapeHtml(button.dataset.entityLabel)}</h2>
-      <ul class="detail-links">${events.map((event) => `<li><button class="text-button" type="button"
-        data-event-id="${escapeHtml(event.id)}">${escapeHtml(event.headline)}</button>
-        <p class="subtle">${publicationLabel(event.precision)} ${escapeHtml(timeText(event.published_at, event.precision))}</p></li>`).join('')}</ul>`, button);
+    const kind = button.dataset.entityKind ? `<p class="subtle entity-kicker">Entity network · ${escapeHtml(button.dataset.entityKind)}</p>` : '';
+    showDetails(`${kind}<h2 id="detail-title" tabindex="-1">${escapeHtml(button.dataset.entityLabel)}</h2>
+      <p class="subtle">${events.length} connected ${events.length === 1 ? 'record' : 'records'} in published chronology</p>
+      <ul class="detail-links network-list">${events.map((event) => {
+        const proof = (event.entities ?? []).flatMap((link) => (link.evidence ?? []).map((item) => `${link.role}: ${item.field} (${item.value})`));
+        return `<li><button class="text-button" type="button" data-event-id="${escapeHtml(event.id)}">${escapeHtml(event.headline)}</button>
+          <p class="subtle">${publicationLabel(event.precision)} ${escapeHtml(timeText(event.published_at, event.precision))}</p>
+          ${proof.length ? `<p class="relation-proof">${escapeHtml(proof[0])}</p>` : ''}</li>`;
+      }).join('')}</ul>`, button, { kicker: 'ENTITY NETWORK', pushHistory: true });
   } catch {
     if (button.isConnected && !button.parentElement?.querySelector('.entity-error')) {
       const note = document.createElement('span');
