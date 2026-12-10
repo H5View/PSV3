@@ -33,3 +33,7 @@ Windows, Ollama 0.40.19, NVIDIA RTX 3060 12 GB and RTX 5070 Ti 16 GB. Each teste
 The GPT-OSS transport timeout occurred on the first case. Its eight returned responses all passed JSON validation. Peak RAM and VRAM increases are system-wide differences from the start of each model run. Ollama reported resident VRAM of 1,093 MiB for Gemma, 12,362 MiB for GPT-OSS, and 5,347 MiB for Qwen. Device telemetry and Ollama's reported resident allocation measure different quantities.
 
 The Phase I Gemma tag remains the default. The test set is too small to establish a general production winner. The runtime tag is configurable with `PS_OLLAMA_MODEL`. See [Operations](Operations.md) and the [Phase III roadmap](Roadmap.md).
+
+## Phase III corpus expansion
+
+Phase III adds 103 cases in [Phase III benchmark cases](../phantom/engine/benchmark_cases_phase3.json) alongside the 9 Phase II cases (112 total). The expanded runner in [benchmark.py](../phantom/engine/benchmark.py) tracks `geography_correct` alongside `cross_source_correct`, records `model_already_resident` to distinguish cold vs warm runs, and evaluates abstention on unstated dates, coordinates, and future updates.

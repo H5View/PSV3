@@ -63,9 +63,9 @@ function renderFreshness(error = false) {
   select('#last-collection').innerHTML = timeElement(freshness?.last_collection_at);
   sourcePopover.innerHTML = `<h2>Source freshness</h2>${error ? '<p>The latest check could not reach the published feed.</p>' : ''}${
     freshness?.sources.length
-      ? `<ul>${freshness.sources.map((source) => `<li><span>${escapeHtml(source.name)}${source.rolling_feed ? ' · Rolling feed' : ''}</span><span>${timeElement(source.last_success_at)} · ${escapeHtml(labels[source.state] ?? labels.unavailable)}</span></li>`).join('')}</ul>`
+      ? `<ul>${freshness.sources.map((source) => `<li><span>${escapeHtml(source.name)}${source.rolling_feed ? ' · Rolling feed' : ' · Dated archive'}</span><span>${timeElement(source.last_success_at)} · ${escapeHtml(labels[source.state] ?? labels.unavailable)}</span></li>`).join('')}</ul>`
       : '<p>Source collection times will appear here when available.</p>'
-  }${freshness ? '<p>Freshness follows the collection schedule for each source. Rolling feeds cover their latest available records.</p>' : ''}`;
+  }${freshness ? '<p>Freshness follows the collection schedule for each source. Rolling feeds retain only their latest provider snapshot.</p>' : ''}`;
 }
 
 function renderEvents(availability = 'ready') {
@@ -131,6 +131,14 @@ function detailButton(event, full = false) {
 async function refreshEvents({ changeFilters = false, append = false, background = false } = {}) {
   if (background && (document.hidden || dialog.open || refreshController)) return;
   if (append && nextOffset === null) return;
+  const fromDate = filters.elements.start_date.value;
+  const throughDate = filters.elements.end_date.value;
+  const todayUtc = new Date().toISOString().slice(0, 10);
+  if ((fromDate && throughDate && fromDate > throughDate) || (throughDate && throughDate > todayUtc) || (fromDate && fromDate > todayUtc)) {
+    notice.textContent = 'Historical dates must be ordered and cannot extend past today (UTC).';
+    notice.hidden = false;
+    return;
+  }
   refreshController?.abort();
   const controller = new AbortController();
   refreshController = controller;

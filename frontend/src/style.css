@@ -182,10 +182,8 @@ select:hover, .control:hover { border-color: #535963; background: #24272c; }
 @media (max-width: 480px) {
   #filters { width: 100%; gap: 8px; }
   #filters label { flex: 1 1 45%; }
-  #filters label:last-child { flex: 0 0 calc((100% - 8px) / 2); }
-  select { width: 100%; }
-  .filter-bar { position: relative; }
-  .filter-bar .refresh { position: absolute; right: 0; bottom: 18px; justify-content: center; width: calc((100% - 8px) / 2); }
+  select, #filters input { width: 100%; }
+  .filter-bar .refresh { justify-content: center; width: 100%; }
   .navigation { gap: 18px; }
   .navigation a { font-size: .77rem; }
   .brand { gap: 6px; font-size: .63rem; }

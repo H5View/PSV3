@@ -126,12 +126,13 @@ def run_engine(engine: Engine, settings: Settings, stop: threading.Event, once: 
                             cycle[phase] = {"error_type": type(error).__name__}
                             log.error("stage_failed", extra={"phase": phase, "error_type": type(error).__name__})
                         timings[phase] = round(monotonic() - started, 3)
+                    queue_snapshot = engine.queue.status()
                     state.update(
                         phase="waiting",
                         last_cycle=cycle,
                         stage_seconds=timings,
-                        queue=engine.queue.status(),
-                        operations=engine.metrics(),
+                        queue=queue_snapshot,
+                        operations=engine.metrics(queue_snapshot),
                         last_cycle_at=datetime.now(timezone.utc).isoformat(),
                         ollama=ollama_health(settings),
                     )

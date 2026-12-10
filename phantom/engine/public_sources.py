@@ -142,13 +142,13 @@ class NewsFeed:
             url = _source_url(link, allowed_hosts)
             if self.path_prefix and not urlsplit(url).path.startswith(self.path_prefix):
                 continue
-            title = item.findtext("title", "")
-            excerpt = FeedMarkup(item.findtext("description", ""))
+            title = item.findtext("title") or ""
+            excerpt = FeedMarkup(item.findtext("description") or "")
             summary = _text(" ".join(excerpt.parts), 430) or f"{self.name} published this report."
             # Body links are evidence of a citation. The body itself is not stored.
-            body = FeedMarkup(item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded", ""))
+            body = FeedMarkup(item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded") or "")
             links = tuple(dict.fromkeys([*excerpt.links, *body.links]))[:100]
-            external_id = item.findtext("guid", "") or link
+            external_id = item.findtext("guid") or link
             if len(external_id) > 192:
                 external_id = event_id(self.id, external_id)
             raw = {"title": title, "summary": summary, "url": url, "links": links}
@@ -322,8 +322,8 @@ class Gdacs:
         key = _gdacs_key(url)
         if key != f"{kind}:{item.findtext('{http://www.gdacs.org}eventid')}" or key is None:
             raise ValueError("GDACS report has inconsistent event identity")
-        title = item.findtext("title", "")
-        summary = _text(" ".join(FeedMarkup(item.findtext("description", title)).parts), 480) or title
+        title = item.findtext("title") or ""
+        summary = _text(" ".join(FeedMarkup(item.findtext("description") or title).parts), 480) or title
         if severity := _text(item.findtext("{http://www.gdacs.org}severity"), 140):
             summary += f" GDACS severity: {severity}."
         coords = item.findtext("{http://www.georss.org/georss}point", "").split()

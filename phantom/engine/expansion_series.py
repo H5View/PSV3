@@ -231,7 +231,7 @@ class UsDroughtMonitor:
             rows = list(csv_rows)
         output = []
         for row in rows:
-            fields = {key.casefold(): value for key, value in row.items()}
+            fields = {str(key).casefold(): value for key, value in row.items() if key is not None}
             if fields.get("areaofinterest") != "CONUS":
                 continue
             digits = str(fields["mapdate"])

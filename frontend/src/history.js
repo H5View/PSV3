@@ -101,6 +101,11 @@ export async function openEntity(button, showDetails) {
         data-event-id="${escapeHtml(event.id)}">${escapeHtml(event.headline)}</button>
         <p class="subtle">${publicationLabel(event.precision)} ${escapeHtml(timeText(event.published_at, event.precision))}</p></li>`).join('')}</ul>`, button);
   } catch {
-    if (button.isConnected) button.insertAdjacentText('afterend', ' Related developments are temporarily unavailable.');
+    if (button.isConnected && !button.parentElement?.querySelector('.entity-error')) {
+      const note = document.createElement('span');
+      note.className = 'subtle entity-error';
+      note.textContent = ' Related developments are temporarily unavailable.';
+      button.insertAdjacentElement('afterend', note);
+    }
   }
 }

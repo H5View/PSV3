@@ -15,7 +15,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from .briefings import briefing
-from .engine.catalog import ROLLING_FEEDS, SOURCE_INTERVALS, SOURCE_NAMES, SOURCES
+from .engine.catalog import ARCHIVE_SOURCES, ROLLING_FEEDS, SOURCE_INTERVALS, SOURCE_NAMES, SOURCES
 from .models import Category, IntelligenceEvent, SourceStatus
 from .publishing import PublicationError, open_store
 
@@ -30,6 +30,7 @@ class SourceFreshness(BaseModel):
     last_success_at: datetime | None
     state: FreshnessState
     rolling_feed: bool = False
+    archive_supported: bool = True
     threshold_hours: float = 6
 
 
@@ -74,13 +75,15 @@ def _freshness(
     for source_id in sorted(set(expected_sources) | by_id.keys()):
         source = by_id.get(source_id)
         allowance = max(threshold_hours, SOURCE_INTERVALS.get(source_id, timedelta()).total_seconds() / 1800)
+        archive_supported = source_id in ARCHIVE_SOURCES if source_id in _SOURCE_NAMES else source_id not in ROLLING_FEEDS
         if source is None or source.last_success_at > now:
             freshness.append(SourceFreshness(
                 source_id=source_id,
                 name=source.name if source else _SOURCE_NAMES.get(source_id, source_id),
                 last_success_at=None,
                 state="unavailable",
-                rolling_feed=source_id in ROLLING_FEEDS, threshold_hours=allowance,
+                rolling_feed=source_id in ROLLING_FEEDS, archive_supported=archive_supported,
+                threshold_hours=allowance,
             ))
             continue
 
@@ -90,7 +93,8 @@ def _freshness(
             name=source.name,
             last_success_at=source.last_success_at,
             state="fresh" if source.last_success_at >= now - timedelta(hours=allowance) else "stale",
-            rolling_feed=source_id in ROLLING_FEEDS, threshold_hours=allowance,
+            rolling_feed=source_id in ROLLING_FEEDS, archive_supported=archive_supported,
+            threshold_hours=allowance,
         ))
 
     state: FreshnessState = "unavailable"

@@ -79,6 +79,7 @@ class Engine:
         self.destinations = {"local": publish_dsn}
         if cloud_dsn:
             self.destinations["cloud"] = cloud_dsn
+        self.destination_state: dict[str, dict] = {}
 
     def collect(self, source_ids: set[str] | None = None, *, force: bool = False) -> dict:
         """Cover up to seven one-day windows per source and durably record each completed window."""
@@ -275,9 +276,13 @@ class Engine:
         except Exception as exc:
             error = type(exc).__name__
             log.warning("Publishing failed for %s (%s)", name, error)
-            return {"state": "failed", "error": error, "events": events_sent, "checkpoints": checkpoints_sent}
+            result = {"state": "failed", "error": error, "events": events_sent, "checkpoints": checkpoints_sent}
+            self.destination_state[name] = {**result, "checked_at": timestamp(datetime.now(UTC))}
+            return result
         state = "stopped" if self.stop.is_set() else "complete"
-        return {"state": state, "events": events_sent, "checkpoints": checkpoints_sent}
+        result = {"state": state, "events": events_sent, "checkpoints": checkpoints_sent}
+        self.destination_state[name] = {**result, "checked_at": timestamp(datetime.now(UTC))}
+        return result
 
     def cycle(self, limit: int = 20) -> dict:
         collection = self.collect()
@@ -295,14 +300,39 @@ class Engine:
         return not self.stop.is_set() and self.ollama.check() == "ready"
 
     def status(self) -> dict:
+        queue_status = self.queue.status()
         return {
-            **self.queue.status(),
+            **queue_status,
             "ollama": "stopped" if self.stop.is_set() else self.ollama.check(),
             "publishing_targets": list(self.destinations),
-            "operations": self.metrics(),
+            "operations": self.metrics(queue_status),
         }
 
-    def metrics(self) -> dict:
+    def metrics(self, queue_status: dict | None = None) -> dict:
         files = {path.name: path.stat().st_size for path in self.queue.path.parent.glob("*.sqlite3*")
                  if path.is_file()}
-        return {"http_since_start": dict(self.source_client.stats), "sqlite_bytes": files}
+        destinations = {
+            name: {**self.queue.destination_status(_target_id(name, dsn)), **self.destination_state.get(name, {})}
+            for name, dsn in self.destinations.items()
+        }
+        snapshot = queue_status if queue_status is not None else self.queue.status()
+        alerts = []
+        for source in snapshot["sources"]:
+            if source["last_error"]:
+                alerts.append({"kind": "source", "source_id": source["source_id"],
+                               "error": source["last_error"], "retry_at": source["retry_at"]})
+        for archive in snapshot["archives"]:
+            if archive["last_error"]:
+                alerts.append({"kind": "archive", "source_id": archive["source_id"],
+                               "start_at": archive["start_at"], "end_at": archive["end_at"],
+                               "error": archive["last_error"], "retry_at": archive["retry_at"]})
+        for name, info in destinations.items():
+            if info.get("state") == "failed":
+                alerts.append({"kind": "destination", "target": name, "error": info.get("error"),
+                               "pending_events": info["pending_events"]})
+        return {
+            "http_since_start": dict(self.source_client.stats),
+            "sqlite_bytes": files,
+            "destinations": destinations,
+            "alerts": alerts,
+        }

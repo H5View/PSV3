@@ -517,6 +517,30 @@ class Queue:
                 [(target, source.source_id, timestamp(source.last_success_at)) for source in checkpoints],
             )
 
+    def destination_status(self, target: str) -> dict:
+        with self.connection() as db:
+            row = db.execute(
+                """
+                SELECT count(*) AS pending_events,
+                       min(json_extract(o.event_payload, '$.updated_at')) AS oldest_pending_at
+                FROM unified_events o
+                LEFT JOIN unified_receipts r ON r.event_id = o.id AND r.target = ?
+                WHERE o.event_version > COALESCE(r.event_version, 0)
+                """,
+                (target,),
+            ).fetchone()
+        pending_checkpoints = len(self.pending_checkpoints(target))
+        oldest = row["oldest_pending_at"]
+        lag_seconds = None
+        if oldest:
+            lag_seconds = round(max(0.0, (datetime.now(UTC) - datetime.fromisoformat(oldest)).total_seconds()), 1)
+        return {
+            "pending_events": row["pending_events"],
+            "pending_checkpoints": pending_checkpoints,
+            "oldest_pending_at": oldest,
+            "publish_lag_seconds": lag_seconds,
+        }
+
     def status(self) -> dict:
         with self.connection() as db:
             sources = [dict(row) for row in db.execute("SELECT * FROM source_state ORDER BY source_id")]

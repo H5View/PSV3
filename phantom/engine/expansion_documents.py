@@ -49,7 +49,7 @@ class GovInfoLaws:
                     continue
                 titles = metadata.findall("{*}titleInfo")
                 short = next((node.findtext("{*}title") for node in titles if node.get("type") == "alternative"), None)
-                title = (short or metadata.findtext("{*}titleInfo/{*}title", "")).strip()
+                title = (short or metadata.findtext("{*}titleInfo/{*}title") or "").strip()
                 label = f"Public Law {congress}-{law}"
                 measures = tuple(dict.fromkeys(
                     f"{node.get('type')} {node.get('number')}"
@@ -248,9 +248,9 @@ class SmithsonianVolcanoes:
             published = _rss_date(row.findtext("pubDate", ""))
             if not start <= published <= end:
                 continue
-            title = row.findtext("title", "")
-            guid = _source_url(row.findtext("guid", ""), {"volcano.si.edu"})
-            summary = _text(" ".join(FeedMarkup(row.findtext("description", "")).parts), 350)
+            title = row.findtext("title") or ""
+            guid = _source_url(row.findtext("guid") or "", {"volcano.si.edu"})
+            summary = _text(" ".join(FeedMarkup(row.findtext("description") or "").parts), 350)
             coords = row.findtext("{http://www.georss.org/georss}point", "").split()
             location = None
             if len(coords) == 2:

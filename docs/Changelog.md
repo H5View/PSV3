@@ -1,5 +1,13 @@
 # Development Changelog
 
+## 2026-12-10 — Phase III
+
+- Expanded the catalog to 30 default official integrations and one opt-in SEC EDGAR adapter (`PS_SEC_CONTACT`), covering diplomacy, legislation, federal contracts, Treasury auctions, macroeconomic indicators, energy, climate, space weather, and scientific publications.
+- Added resumable UTC date-range archival jobs (`archive_state`, `phantom backfill`), EIA Today in Energy annual archive indexing, and FOMC calendar HTML archive indexing.
+- Added evidence-backed `EntityLink` and `Relationship` records, `/api/geography`, `/api/network`, `/api/briefings/{period}`, and `analysis_evidence` fingerprinting to preserve validated ORACLE excerpts across metadata-only updates.
+- Added destination publish lag metrics, source/archive/destination alerts, `archive_supported` freshness attribution, and 103 additional ORACLE benchmark cases (112 total).
+- Verified Phase III with 35 unit tests, frontend production build, and [Phase III Verification](Phase%20III%20Verification.md).
+
 ## 2026-12-10 — Phase II
 
 - Audited and retained the Phase I queue, public publication databases, Windows launcher and Three.js dashboard.

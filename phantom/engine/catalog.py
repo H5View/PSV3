@@ -39,3 +39,6 @@ def active_sources(sec_contact: str | None = None):
 
 def supports_archive(source) -> bool:
     return not getattr(source, "latest_snapshot", False) or hasattr(source, "fetch_archive")
+
+
+ARCHIVE_SOURCES = {source.id for source in SOURCES if supports_archive(source)} | {SecDisclosures.id}
