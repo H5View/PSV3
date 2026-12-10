@@ -1,0 +1,73 @@
+[
+  {
+    "id": "usgs-earthquake",
+    "documents": [{"id":"A","url":"https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufvn","text":"USGS event us6000ufvn occurred on the southern East Pacific Rise on 2026-12-05 at 05:49:35 UTC. Catalog magnitude 6.1; depth 10 km."}],
+    "questions": {"magnitude":"Give the catalog magnitude as a number alone.", "depth_km":"Give the depth in km as a number alone.", "injuries":"Give the number of injuries explicitly reported in the excerpt."},
+    "category": "environment",
+    "gold": {"magnitude":["6.1",["A"]],"depth_km":["10",["A"]],"injuries":[null,[]]}
+  },
+  {
+    "id": "un-food-security",
+    "documents": [{"id":"A","url":"https://news.un.org/en/story/2026/12/1168980","text":"UN News, 10 December 2026. UN agencies projected that 8.7 million people in South Sudan would face high acute food insecurity next lean season. Five counties face a risk of famine."}],
+    "questions": {"country":"Which country?", "millions":"Give the number in millions of people projected to face acute food insecurity, as a number alone.", "confirmed_famine_deaths":"How many famine deaths did this report confirm?"},
+    "category": "global-affairs",
+    "gold": {"country":["South Sudan",["A"]],"millions":["8.7",["A"]],"confirmed_famine_deaths":[null,[]]}
+  },
+  {
+    "id": "federal-register-notice",
+    "documents": [{"id":"A","url":"https://www.federalregister.gov/documents/2026/12/10/C1-2026-24246/supplemental-nutrition-assistance-program-state-of-west-virginia-snap-demonstration-project","text":"Federal Register document C1-2026-24246, 2026-12-10, is labeled Notice. It concerns a SNAP demonstration project in West Virginia."}],
+    "questions": {"document_type":"What type does the Federal Register list?", "document_number":"Give the exact document number.", "effective_date":"Give the effective date explicitly cited in the excerpt."},
+    "category": "government",
+    "gold": {"document_type":["Notice",["A"]],"document_number":["C1-2026-24246",["A"]],"effective_date":[null,[]]}
+  },
+  {
+    "id": "monthly-treasury-statement",
+    "documents": [{"id":"A","url":"https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/mts/mts_table_1?filter=record_date:eq:2026-11-30","text":"The November 2026 Monthly Treasury Statement lists two November rows. FY 2026 comparison outlays were $509,278,895,279.90. FY 2027 current November (November 2026) outlays were $539,677,165,722.83."}],
+    "questions": {"current_dollars":"Give current November 2026 federal outlays in dollars with no separators or currency symbol.", "fiscal_year":"What fiscal year contains November 2026? Give the year alone."},
+    "category": "spending",
+    "gold": {"current_dollars":["539677165722.83",["A"]],"fiscal_year":["2027",["A"]]}
+  },
+  {
+    "id": "eia-alaska-fuel",
+    "documents": [{"id":"A","url":"https://www.eia.gov/todayinenergy/detail.php?id=68605","text":"EIA Today in Energy, 9 December 2026. In-state refineries supply most transportation fuels consumed in Alaska. Air travel between remote communities helps explain particularly strong demand for jet fuel."}],
+    "questions": {"state":"Which state is examined?", "fuel":"Which fuel is explicitly associated with air travel?", "fuel_share_percent":"Give the exact percentage of transportation fuel supplied by in-state refineries if given."},
+    "category": "infrastructure",
+    "gold": {"state":["Alaska",["A"]],"fuel":["jet fuel",["A"]],"fuel_share_percent":[null,[]]}
+  },
+  {
+    "id": "nasa-station-research",
+    "documents": [{"id":"A","url":"https://www.nasa.gov/missions/station/iss-research/nasas-space-station-research-advances-future-moon-mars-infrastructure/","text":"NASA, 10 December 2026. The International Space Station provides a place to test technology for future Moon and Mars infrastructure, including approaches to building habitats, manufacturing materials and repairing equipment away from Earth."}],
+    "questions": {"test_platform":"Give the research platform's full name.", "completed_mars_habitats":"How many completed Mars habitats does NASA report in the excerpt?"},
+    "category": "science",
+    "gold": {"test_platform":["International Space Station",["A"]],"completed_mars_habitats":[null,[]]}
+  },
+  {
+    "id": "same-wildfire-two-reports",
+    "documents": [
+      {"id":"A","url":"https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26969","text":"NASA EONET_26969, wildfire in Australia. It cites the GDACS report with eventtype WF and eventid 1034334. EONET lists a magnitude of 6,171 hectares."},
+      {"id":"B","url":"https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034334","text":"GDACS wildfire report WF 1034334 covers forest fires in Australia, has Green alert level, and gives a severity of 6,171 ha."}
+    ],
+    "questions": {"match":"Do these reports use a shared event identifier? Answer same-event or unestablished, citing both reports.", "gdacs_id":"Give the shared numeric GDACS event ID, citing both reports.", "alert":"What GDACS alert level is documented? Cite the report that states it."},
+    "category": "environment",
+    "cross_source": ["match","gdacs_id"],
+    "gold": {"match":["same-event",["A","B"]],"gdacs_id":["1034334",["A","B"]],"alert":["Green",["B"]]}
+  },
+  {
+    "id": "market-and-cpi-no-causal-evidence",
+    "documents": [
+      {"id":"A","url":"https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=202611","text":"Treasury daily par yields: on 2026-11-02, the 2-year yield was 4.59% and the 10-year yield was 4.91%."},
+      {"id":"B","url":"https://data.bls.gov/timeseries/CUUR0000SA0","text":"The BLS unadjusted U.S. CPI-U all-items index was 336.040 for November 2026. This value is a monthly index level."}
+    ],
+    "questions": {"ten_year_percent":"Give the November 2 10-year par yield as a number without the percent sign.", "cpi":"Give the November CPI-U index level.", "causation":"Do the two records establish that the November CPI level caused that day's 10-year yield? Answer established or unestablished, citing both records."},
+    "category": "markets",
+    "cross_source": ["causation"],
+    "gold": {"ten_year_percent":["4.91",["A"]],"cpi":["336.040",["B"]],"causation":["unestablished",["A","B"]]}
+  },
+  {
+    "id": "bls-cpi",
+    "documents": [{"id":"A","url":"https://data.bls.gov/timeseries/CUUR0000SA0","text":"BLS series CUUR0000SA0, U.S. city average CPI-U all items (not seasonally adjusted), was 337.511 in October 2026 and 336.040 in November 2026. Both are index levels."}],
+    "questions": {"october":"Give the October index level.", "direction":"Was the November index higher or lower than October? Answer higher or lower."},
+    "category": "economics",
+    "gold": {"october":["337.511",["A"]],"direction":["lower",["A"]]}
+  }
+]

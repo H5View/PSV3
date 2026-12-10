@@ -1,0 +1,16 @@
+{
+  "baseline": 40,
+  "earthquake_per_magnitude": 17,
+  "shared_identifier_bonus": 3,
+  "category_bonus": {},
+  "federal_actions": {
+    "rule": 14,
+    "proposed-rule": 6,
+    "presidential-document": 23
+  },
+  "gdacs_alerts": {
+    "Green": 0,
+    "Orange": 22,
+    "Red": 40
+  }
+}

@@ -1,0 +1,3897 @@
+[
+  {
+    "id": "bea-releases-bd41ab4d",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.bea.gov/news/2026/real-personal-consumption-expenditures-state-and-real-personal-income-state-2025",
+        "text": "Public record dated 2026-12-10 (instant). Publisher: U.S. Bureau of Economic Analysis. Title: Real Personal Consumption Expenditures by State and Real Personal Income by State, 2025."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "economics",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-10",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "bls-cpi-0ec12245",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://data.bls.gov/timeseries/CUUR0000SA0",
+        "text": "Public record dated 2026-11-30 (observation-date). Publisher: U.S. Bureau of Labor Statistics. Title: U.S. consumer price index for November 2026. Reported information: The U.S. city average CPI-U, all items, was 336.040 index points in November 2026 (1982–84 = 100, not seasonally adjusted). Structured coverage country code: US."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "country": "Give the exact two-letter country code printed in the excerpt.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "economics",
+    "geography": [
+      "country"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-11-30",
+        [
+          "A"
+        ]
+      ],
+      "country": [
+        "US",
+        [
+          "A"
+        ]
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "boc-policy-rate-b6ef56c8",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.bankofcanada.ca/valet/observations/V39079/json?start_date=2026-10-29&end_date=2026-10-29",
+        "text": "Public record dated 2026-10-29 (observation-date). Publisher: Bank of Canada Valet. Title: Bank of Canada overnight rate target moves to 2.50%. Reported information: The Bank of Canada target for the overnight rate changed from 2.25% to 2.50% on 2026-10-29. Structured coverage country code: CA."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "country": "Give the exact two-letter country code printed in the excerpt.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "economics",
+    "geography": [
+      "country"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-10-29",
+        [
+          "A"
+        ]
+      ],
+      "country": [
+        "CA",
+        [
+          "A"
+        ]
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "bts-releases-90d452f0",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.bts.gov/newsroom/freight-transportation-services-index-october-2023-october-2026",
+        "text": "Public record dated 2026-12-09 (instant). Publisher: U.S. Bureau of Transportation Statistics. Title: Freight Transportation Services Index, October 2023 - October 2026."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "transportation",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-09",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "eia-petroleum-24dfc53d",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WRPUPUS2&f=W",
+        "text": "Public record dated 2026-12-04 (observation-date). Publisher: U.S. EIA Weekly Petroleum Supply. Title: U.S. petroleum products supplied for the week ending 2026-12-04. Reported information: EIA reports 19,853 thousand barrels per day of u.s. petroleum products supplied for the week ending 2026-12-04. Products supplied is a proxy for demand. Structured coverage country code: US."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "country": "Give the exact two-letter country code printed in the excerpt.",
+      "rate": "Give the reported numerical quantity in thousands of barrels per day, without separators."
+    },
+    "category": "infrastructure",
+    "geography": [
+      "country"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-04",
+        [
+          "A"
+        ]
+      ],
+      "country": [
+        "US",
+        [
+          "A"
+        ]
+      ],
+      "rate": [
+        "19853",
+        [
+          "A"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "eia-today-91570c2d",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=68605",
+        "text": "Public record dated 2026-12-09 (instant). Publisher: U.S. Energy Information Administration. Title: In-state refineries supply most of the transportation fuels consumed in Alaska."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "infrastructure",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-09",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "fed-monetary-1207c173",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
+        "text": "Public record dated 2026-12-09 (instant). Publisher: Federal Reserve Monetary Policy Releases. Title: Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "economics",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-09",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "federal-register-004095c6",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-10/pdf/2026-25161.pdf",
+        "text": "Public record dated 2026-12-10 (date). Publisher: Federal Register. Title: Fair Credit Reporting Act Disclosures. Structured coverage country code: US."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "country": "Give the exact two-letter country code printed in the excerpt.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "government",
+    "geography": [
+      "country"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-10",
+        [
+          "A"
+        ]
+      ],
+      "country": [
+        "US",
+        [
+          "A"
+        ]
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "gao-reports-39ff50ae",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.gao.gov/products/gao-27-109577",
+        "text": "Public record dated 2026-12-09 (instant). Publisher: U.S. Government Accountability Office. Title: Veterans Health Administration: Action Needed to Address Longstanding Management Challenges and Ensure Effective Oversight."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "government",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-09",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "gdacs-d96f1dcd",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034276",
+        "text": "Public record dated 2026-12-09 (instant). Publisher: Global Disaster Alert and Coordination System. Title: Green forest fire notification in Nigeria. Provider-supplied latitude is 12.2642 degrees. Location precision is regional."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "latitude": "Give the exact signed latitude printed in the excerpt as a number alone.",
+      "precision": "Give the provider's location precision label.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "environment",
+    "geography": [
+      "latitude",
+      "precision"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-09",
+        [
+          "A"
+        ]
+      ],
+      "latitude": [
+        "12.2642",
+        [
+          "A"
+        ]
+      ],
+      "precision": [
+        "regional",
+        [
+          "A"
+        ]
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "nasa-eonet-5147a73a",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_27004",
+        "text": "Public record dated 2026-12-09 (event-time). Publisher: NASA Earth Observatory Natural Event Tracker. Title: Prescribed Fire LBJ Flatrock Ignition Complex RX, Wise, Texas. Provider-supplied latitude is 33.3270 degrees. Location precision is regional."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "latitude": "Give the exact signed latitude printed in the excerpt as a number alone.",
+      "precision": "Give the provider's location precision label.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "environment",
+    "geography": [
+      "latitude",
+      "precision"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-09",
+        [
+          "A"
+        ]
+      ],
+      "latitude": [
+        "33.3270",
+        [
+          "A"
+        ]
+      ],
+      "precision": [
+        "regional",
+        [
+          "A"
+        ]
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "nasa-news-70bda810",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.nasa.gov/missions/station/iss-research/nasas-space-station-research-advances-future-moon-mars-infrastructure/",
+        "text": "Public record dated 2026-12-10 (instant). Publisher: NASA News. Title: NASA’s Space Station Research Advances Future Moon, Mars Infrastructure."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "science",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-10",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "nasa-ntrs-625e03cc",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://ntrs.nasa.gov/citations/20886028022819",
+        "text": "Public record dated 2026-11-30 (instant). Publisher: NASA Technical Reports Server. Title: Quantifying soil moisture impacts on light use efficiency across biomes."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "science",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-11-30",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "noaa-global-temperature-c853405c",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/global/time-series/globe/land_ocean/1/11/2024-2026.json",
+        "text": "Public record dated 2026-11-30 (observation-date). Publisher: NOAA Climate at a Glance. Title: Global land and ocean temperature departure in November 2026. Reported information: NOAA reports a global land and ocean temperature departure of +1.63 °C in November 2026 relative to the 1901-2000 average."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "environment",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-11-30",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "smithsonian-volcanoes-011a3338",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://volcano.si.edu/reports_weekly.cfm#vn_261140",
+        "text": "Public record dated 2026-12-02 (instant). Publisher: Smithsonian Global Volcanism Program. Title: Marapi (Indonesia) - Report for 26 November-2 December 2026 - Continuing Eruptive Activity. Provider-supplied latitude is -0.3800 degrees. Location precision is regional."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "latitude": "Give the exact signed latitude printed in the excerpt as a number alone.",
+      "precision": "Give the provider's location precision label.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "environment",
+    "geography": [
+      "latitude",
+      "precision"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-02",
+        [
+          "A"
+        ]
+      ],
+      "latitude": [
+        "-0.3800",
+        [
+          "A"
+        ]
+      ],
+      "precision": [
+        "regional",
+        [
+          "A"
+        ]
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "treasury-spending-c6ce4511",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/mts/mts_table_1?filter=record_date%3Aeq%3A2026-11-30&sort=print_order_nbr&page%5Bsize%5D=100",
+        "text": "Public record dated 2026-11-30 (observation-date). Publisher: U.S. Treasury Fiscal Data. Title: U.S. federal outlays for November 2026. Reported information: The Monthly Treasury Statement reports U.S. federal outlays of $539,677,165,722.83 for November 2026. Structured coverage country code: US."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "country": "Give the exact two-letter country code printed in the excerpt.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "spending",
+    "geography": [
+      "country"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-11-30",
+        [
+          "A"
+        ]
+      ],
+      "country": [
+        "US",
+        [
+          "A"
+        ]
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "treasury-yields-57b44556",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=202612",
+        "text": "Public record dated 2026-12-10 (observation-date). Publisher: U.S. Treasury Interest Rate Statistics. Title: U.S. Treasury par yields for 2026-12-10. Reported information: U.S. Treasury published daily par yields of 2-year 4.78%, 10-year 4.93%, 30-year 5.30%. Structured coverage country code: US."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "country": "Give the exact two-letter country code printed in the excerpt.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "markets",
+    "geography": [
+      "country"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-10",
+        [
+          "A"
+        ]
+      ],
+      "country": [
+        "US",
+        [
+          "A"
+        ]
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "uk-fcdo-ac872ca2",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.gov.uk/government/news/change-of-his-majestys-ambassador-to-mexico--2",
+        "text": "Public record dated 2026-12-10 (instant). Publisher: UK Foreign, Commonwealth & Development Office. Title: Change of His Majesty’s Ambassador to Mexico."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "global-affairs",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-10",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "un-comtrade-4b332387",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2025&reporterCode=842&cmdCode=TOTAL&flowCode=X&partnerCode=0",
+        "text": "Public record dated 2025-12-31 (observation-date). Publisher: UN Statistics Division Comtrade. Title: United States merchandise exports in 2025. Reported information: UN Comtrade records United States merchandise exports to all partners of $2,177,127,769,561 in 2025. Structured coverage country code: US."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "country": "Give the exact two-letter country code printed in the excerpt.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "trade",
+    "geography": [
+      "country"
+    ],
+    "gold": {
+      "record_date": [
+        "2025-12-31",
+        [
+          "A"
+        ]
+      ],
+      "country": [
+        "US",
+        [
+          "A"
+        ]
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "un-news-165c301d",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://news.un.org/en/story/2026/12/1168972",
+        "text": "Public record dated 2026-12-10 (instant). Publisher: UN News. Title: ‘Stand with children’: UNICEF launches $7.63 billion appeal for 2027."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "global-affairs",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-10",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "un-press-a6e3409c",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://press.un.org/en/2026/sc16533.doc.htm",
+        "text": "Public record dated 2026-12-10 (instant). Publisher: UN Press and Meetings Coverage. Title: Security Council Told Restrictions on Women Undermining Afghanistan’s Future."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "global-affairs",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-10",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "usaspending-contracts-12e7c962",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_70RTAC26FR0000001_7001_47QTCA25D008B_4732",
+        "text": "Public record dated 2026-12-08 (date). Publisher: USAspending Federal Contract Actions. Title: Department of Homeland Security recorded a $14,664,426 contract action. Reported information: USAspending records a $14,664,426.00 federal contract action dated 2026-12-08 for award 70RTAC26FR0000001. Recipient: LEIDOS, INC.. Awarding agency: Department of Homeland Security."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "award": "Give the complete contract award identifier."
+    },
+    "category": "spending",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-08",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "award": [
+        "70RTAC26FR0000001",
+        [
+          "A"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "usgs-earthquakes-4c16e6a7",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhj2",
+        "text": "Public record dated 2026-12-10 (event-time). Publisher: U.S. Geological Survey. Title: M 4.7 - 296 km S of Aqqan, China. Reported information: USGS recorded a magnitude 4.7 earthquake at the location described as 296 km S of Aqqan, China. Provider-supplied latitude is 33.8244 degrees. Location precision is exact."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "latitude": "Give the exact signed latitude printed in the excerpt as a number alone.",
+      "precision": "Give the provider's location precision label.",
+      "magnitude": "Give the USGS earthquake magnitude as a number alone."
+    },
+    "category": "environment",
+    "geography": [
+      "latitude",
+      "precision"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-10",
+        [
+          "A"
+        ]
+      ],
+      "latitude": [
+        "33.8244",
+        [
+          "A"
+        ]
+      ],
+      "precision": [
+        "exact",
+        [
+          "A"
+        ]
+      ],
+      "magnitude": [
+        "4.7",
+        [
+          "A"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "usgs-publications-24317bf9",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://pubs.usgs.gov/publication/sir20265022",
+        "text": "Public record dated 2026-12-10 (instant). Publisher: USGS Publications Warehouse. Title: Laboratory performance in the sediment laboratory quality-assurance project, 1999–2024."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "science",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-10",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "world-bank-indicators-3d5a6e66",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://api.worldbank.org/v2/country/CN/indicator/FP.CPI.TOTL.ZG?format=json&date=2025",
+        "text": "Public record dated 2025-12-31 (observation-date). Publisher: World Bank World Development Indicators. Title: China consumer price inflation in 2025. Reported information: World Bank reports consumer price inflation of 0.06% for China in 2025. Structured coverage country code: CN."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "country": "Give the exact two-letter country code printed in the excerpt.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "economics",
+    "geography": [
+      "country"
+    ],
+    "gold": {
+      "record_date": [
+        "2025-12-31",
+        [
+          "A"
+        ]
+      ],
+      "country": [
+        "CN",
+        [
+          "A"
+        ]
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "bea-releases-68cfa38a",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.bea.gov/news/2026/us-international-trade-goods-and-services-october-2026",
+        "text": "Public record dated 2026-12-08 (instant). Publisher: U.S. Bureau of Economic Analysis. Title: U.S. International Trade in Goods and Services, October 2026."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "economics",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-08",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "bls-cpi-02499141",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://data.bls.gov/timeseries/CUUR0000SA0",
+        "text": "Public record dated 2026-10-31 (observation-date). Publisher: U.S. Bureau of Labor Statistics. Title: U.S. consumer price index for October 2026. Reported information: The U.S. city average CPI-U, all items, was 337.511 index points in October 2026 (1982–84 = 100, not seasonally adjusted). Structured coverage country code: US."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "country": "Give the exact two-letter country code printed in the excerpt.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "economics",
+    "geography": [
+      "country"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-10-31",
+        [
+          "A"
+        ]
+      ],
+      "country": [
+        "US",
+        [
+          "A"
+        ]
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "bts-releases-0cdb5183",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.bts.gov/newsroom/monthly-passengers-us-scheduled-airlines-domestic-international-september-2023-september",
+        "text": "Public record dated 2026-12-04 (instant). Publisher: U.S. Bureau of Transportation Statistics. Title: Monthly Passengers on U.S. Scheduled Airlines (Domestic + International), September 2023 - September 2026."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "transportation",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-04",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "eia-petroleum-01990e9a",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WRPUPUS2&f=W",
+        "text": "Public record dated 2026-11-20 (observation-date). Publisher: U.S. EIA Weekly Petroleum Supply. Title: U.S. petroleum products supplied for the week ending 2026-11-20. Reported information: EIA reports 21,239 thousand barrels per day of u.s. petroleum products supplied for the week ending 2026-11-20. Products supplied is a proxy for demand. Structured coverage country code: US."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "country": "Give the exact two-letter country code printed in the excerpt.",
+      "rate": "Give the reported numerical quantity in thousands of barrels per day, without separators."
+    },
+    "category": "infrastructure",
+    "geography": [
+      "country"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-11-20",
+        [
+          "A"
+        ]
+      ],
+      "country": [
+        "US",
+        [
+          "A"
+        ]
+      ],
+      "rate": [
+        "21239",
+        [
+          "A"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "eia-today-9f007cc7",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=68604",
+        "text": "Public record dated 2026-12-08 (instant). Publisher: U.S. Energy Information Administration. Title: Without any operating refineries, Arizona's fuel market depends on interstate deliveries."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "infrastructure",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-08",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "fed-monetary-a73735d2",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+        "text": "Public record dated 2026-12-09 (instant). Publisher: Federal Reserve Monetary Policy Releases. Title: Federal Reserve issues FOMC statement."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "economics",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-09",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "federal-register-8c1eee54",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-09/pdf/2026-24991.pdf",
+        "text": "Public record dated 2026-12-09 (date). Publisher: Federal Register. Title: Federal Sector Equal Employment Opportunity. Structured coverage country code: US."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "country": "Give the exact two-letter country code printed in the excerpt.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "government",
+    "geography": [
+      "country"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-09",
+        [
+          "A"
+        ]
+      ],
+      "country": [
+        "US",
+        [
+          "A"
+        ]
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "gao-reports-a819f3ce",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.gao.gov/products/gao-27-108919",
+        "text": "Public record dated 2026-12-09 (instant). Publisher: U.S. Government Accountability Office. Title: Air Force Readiness: Action Needed to Effectively Implement Mission Ready Airmen Concept."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "government",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-09",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "gdacs-5a0ac2c1",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.gdacs.org/report.aspx?eventtype=TC&eventid=1001355",
+        "text": "Public record dated 2026-12-08 (instant). Publisher: Global Disaster Alert and Coordination System. Title: Green notification for tropical cyclone KAANI-26. Population affected by Category 1 (120 km/h) wind speeds or higher is 0 (0 in Tropical Storm).. Provider-supplied latitude is 1.4000 degrees. Location precision is regional."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "latitude": "Give the exact signed latitude printed in the excerpt as a number alone.",
+      "precision": "Give the provider's location precision label.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "environment",
+    "geography": [
+      "latitude",
+      "precision"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-08",
+        [
+          "A"
+        ]
+      ],
+      "latitude": [
+        "1.4000",
+        [
+          "A"
+        ]
+      ],
+      "precision": [
+        "regional",
+        [
+          "A"
+        ]
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "nasa-eonet-e62fa8b8",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26935",
+        "text": "Public record dated 2026-12-05 (event-time). Publisher: NASA Earth Observatory Natural Event Tracker. Title: Wildfire in Australia 1034302. Provider-supplied latitude is -30.1599 degrees. Location precision is regional."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "latitude": "Give the exact signed latitude printed in the excerpt as a number alone.",
+      "precision": "Give the provider's location precision label.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "environment",
+    "geography": [
+      "latitude",
+      "precision"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-05",
+        [
+          "A"
+        ]
+      ],
+      "latitude": [
+        "-30.1599",
+        [
+          "A"
+        ]
+      ],
+      "precision": [
+        "regional",
+        [
+          "A"
+        ]
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "nasa-news-273e75f7",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://science.nasa.gov/image-article/apod-2026-december-10-toward-the-galactic-center-with-roman/",
+        "text": "Public record dated 2026-12-10 (instant). Publisher: NASA News. Title: APOD: 2026 December 10 – Toward the Galactic Center Roman."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "science",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-10",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "nasa-ntrs-c4ec3046",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://ntrs.nasa.gov/citations/24508505093960",
+        "text": "Public record dated 2026-11-30 (instant). Publisher: NASA Technical Reports Server. Title: The potential for metal contamination during Apollo lunar sample curation."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "science",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-11-30",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "noaa-global-temperature-6906145b",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/global/time-series/globe/land_ocean/1/10/2024-2026.json",
+        "text": "Public record dated 2026-10-31 (observation-date). Publisher: NOAA Climate at a Glance. Title: Global land and ocean temperature departure in October 2026. Reported information: NOAA reports a global land and ocean temperature departure of +1.38 °C in October 2026 relative to the 1901-2000 average."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "environment",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-10-31",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "smithsonian-volcanoes-6ae8ab91",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://volcano.si.edu/reports_weekly.cfm#vn_268030",
+        "text": "Public record dated 2026-12-02 (instant). Publisher: Smithsonian Global Volcanism Program. Title: Ibu (Indonesia) - Report for 26 November-2 December 2026 - Continuing Eruptive Activity. Provider-supplied latitude is 1.4941 degrees. Location precision is regional."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "latitude": "Give the exact signed latitude printed in the excerpt as a number alone.",
+      "precision": "Give the provider's location precision label.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "environment",
+    "geography": [
+      "latitude",
+      "precision"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-02",
+        [
+          "A"
+        ]
+      ],
+      "latitude": [
+        "1.4941",
+        [
+          "A"
+        ]
+      ],
+      "precision": [
+        "regional",
+        [
+          "A"
+        ]
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "treasury-spending-b28f0139",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/mts/mts_table_1?filter=record_date%3Aeq%3A2026-10-31&sort=print_order_nbr&page%5Bsize%5D=100",
+        "text": "Public record dated 2026-10-31 (observation-date). Publisher: U.S. Treasury Fiscal Data. Title: U.S. federal outlays for October 2026. Reported information: The Monthly Treasury Statement reports U.S. federal outlays of $773,003,666,480.36 for October 2026. Structured coverage country code: US."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "country": "Give the exact two-letter country code printed in the excerpt.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "spending",
+    "geography": [
+      "country"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-10-31",
+        [
+          "A"
+        ]
+      ],
+      "country": [
+        "US",
+        [
+          "A"
+        ]
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "treasury-yields-84134c38",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=202612",
+        "text": "Public record dated 2026-12-08 (observation-date). Publisher: U.S. Treasury Interest Rate Statistics. Title: U.S. Treasury par yields for 2026-12-08. Reported information: U.S. Treasury published daily par yields of 2-year 4.83%, 10-year 5.01%, 30-year 5.38%. Structured coverage country code: US."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "country": "Give the exact two-letter country code printed in the excerpt.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "markets",
+    "geography": [
+      "country"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-08",
+        [
+          "A"
+        ]
+      ],
+      "country": [
+        "US",
+        [
+          "A"
+        ]
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "uk-fcdo-f1cfb6f0",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.gov.uk/government/news/statement-by-the-international-contact-group-for-the-great-lakes-region",
+        "text": "Public record dated 2026-12-05 (instant). Publisher: UK Foreign, Commonwealth & Development Office. Title: Statement by the International Contact Group for the Great Lakes Region."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "global-affairs",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-05",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "un-comtrade-e2db5776",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2025&reporterCode=156&cmdCode=TOTAL&flowCode=X&partnerCode=0",
+        "text": "Public record dated 2025-12-31 (observation-date). Publisher: UN Statistics Division Comtrade. Title: China merchandise exports in 2025. Reported information: UN Comtrade records China merchandise exports to all partners of $3,776,380,766,122 in 2025. Structured coverage country code: CN."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "country": "Give the exact two-letter country code printed in the excerpt.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "trade",
+    "geography": [
+      "country"
+    ],
+    "gold": {
+      "record_date": [
+        "2025-12-31",
+        [
+          "A"
+        ]
+      ],
+      "country": [
+        "CN",
+        [
+          "A"
+        ]
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "un-news-87c83d5f",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://news.un.org/en/story/2026/12/1168964",
+        "text": "Public record dated 2026-12-09 (instant). Publisher: UN News. Title: ‘I saw myself in this kid’: Matt Damon joins UN push to finance water from the bottom up."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "global-affairs",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-09",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "un-press-828d3991",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://press.un.org/en/2026/sgsm23409.doc.htm",
+        "text": "Public record dated 2026-12-10 (instant). Publisher: UN Press and Meetings Coverage. Title: Accountability Helps United Nations Maintain Public Trust, Secretary-General Tells Oversight Committee Representatives."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "global-affairs",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-10",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "usaspending-contracts-5ee1f2d0",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_70Z03827FX0000005_7008_70Z03824DJ0000013_7008",
+        "text": "Public record dated 2026-12-07 (date). Publisher: USAspending Federal Contract Actions. Title: Department of Homeland Security recorded a $59,339,148 contract action. Reported information: USAspending records a $59,339,148.00 federal contract action dated 2026-12-07 for award 70Z03827FX0000005. Recipient: GENERAL ELECTRIC COMPANY. Awarding agency: Department of Homeland Security."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "award": "Give the complete contract award identifier."
+    },
+    "category": "spending",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-07",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "award": [
+        "70Z03827FX0000005",
+        [
+          "A"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "usgs-earthquakes-299f2598",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ugz7",
+        "text": "Public record dated 2026-12-08 (event-time). Publisher: U.S. Geological Survey. Title: M 4.5 - 148 km S of Severo-Kuril’sk, Russia. Reported information: USGS recorded a magnitude 4.5 earthquake at the location described as 148 km S of Severo-Kuril’sk, Russia. Provider-supplied latitude is 49.3420 degrees. Location precision is exact."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "latitude": "Give the exact signed latitude printed in the excerpt as a number alone.",
+      "precision": "Give the provider's location precision label.",
+      "magnitude": "Give the USGS earthquake magnitude as a number alone."
+    },
+    "category": "environment",
+    "geography": [
+      "latitude",
+      "precision"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-08",
+        [
+          "A"
+        ]
+      ],
+      "latitude": [
+        "49.3420",
+        [
+          "A"
+        ]
+      ],
+      "precision": [
+        "exact",
+        [
+          "A"
+        ]
+      ],
+      "magnitude": [
+        "4.5",
+        [
+          "A"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "usgs-publications-2c3e86c1",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://pubs.usgs.gov/publication/70284026",
+        "text": "Public record dated 2026-12-05 (instant). Publisher: USGS Publications Warehouse. Title: Automated photographic identification of Eastern box turtles with implications for capture-recapture modeling."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "science",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-05",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "world-bank-indicators-a1a0f39e",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://api.worldbank.org/v2/country/JP/indicator/NY.GDP.MKTP.KD.ZG?format=json&date=2025",
+        "text": "Public record dated 2025-12-31 (observation-date). Publisher: World Bank World Development Indicators. Title: Japan real GDP growth in 2025. Reported information: World Bank reports real GDP growth of 1.19% for Japan in 2025. Structured coverage country code: JP."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "country": "Give the exact two-letter country code printed in the excerpt.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "economics",
+    "geography": [
+      "country"
+    ],
+    "gold": {
+      "record_date": [
+        "2025-12-31",
+        [
+          "A"
+        ]
+      ],
+      "country": [
+        "JP",
+        [
+          "A"
+        ]
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "eia-petroleum-a2b90178",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WCRFPUS2&f=W",
+        "text": "Public record dated 2026-11-13 (observation-date). Publisher: U.S. EIA Weekly Petroleum Supply. Title: U.S. field production of crude oil for the week ending 2026-11-13. Reported information: EIA reports 14,032 thousand barrels per day of u.s. field production of crude oil for the week ending 2026-11-13. Products supplied is a proxy for demand. Structured coverage country code: US."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "country": "Give the exact two-letter country code printed in the excerpt.",
+      "rate": "Give the reported numerical quantity in thousands of barrels per day, without separators."
+    },
+    "category": "infrastructure",
+    "geography": [
+      "country"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-11-13",
+        [
+          "A"
+        ]
+      ],
+      "country": [
+        "US",
+        [
+          "A"
+        ]
+      ],
+      "rate": [
+        "14032",
+        [
+          "A"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "eia-today-46affc08",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.eia.gov/todayinenergy/detail.php?id=68584",
+        "text": "Public record dated 2026-12-07 (instant). Publisher: U.S. Energy Information Administration. Title: Pacific Northwest refineries supply transportation fuel across the West Coast."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "infrastructure",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-07",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "fed-monetary-66f89b4b",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm",
+        "text": "Public record dated 2026-12-09 (date). Publisher: Federal Reserve Monetary Policy Releases. Title: FOMC implementation note on 2026-12-09. Structured coverage country code: US."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "country": "Give the exact two-letter country code printed in the excerpt.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "economics",
+    "geography": [
+      "country"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-09",
+        [
+          "A"
+        ]
+      ],
+      "country": [
+        "US",
+        [
+          "A"
+        ]
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "federal-register-002310b6",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-04/pdf/2026-24680.pdf",
+        "text": "Public record dated 2026-12-04 (date). Publisher: Federal Register. Title: Supplement to Commission Guidance Regarding Proxy Voting Responsibilities of Investment Advisers. Structured coverage country code: US."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "country": "Give the exact two-letter country code printed in the excerpt.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "government",
+    "geography": [
+      "country"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-04",
+        [
+          "A"
+        ]
+      ],
+      "country": [
+        "US",
+        [
+          "A"
+        ]
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "gao-reports-0f73c125",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.gao.gov/products/gao-27-108925",
+        "text": "Public record dated 2026-12-08 (instant). Publisher: U.S. Government Accountability Office. Title: Countering Scams: Effects of Federal Staff Reductions Are Unclear, and Prior GAO Recommendations Remain Open."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "government",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-08",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "gdacs-fc6ca075",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034240",
+        "text": "Public record dated 2026-12-05 (instant). Publisher: Global Disaster Alert and Coordination System. Title: Green forest fire notification in Central African Republic. Provider-supplied latitude is 9.1998 degrees. Location precision is regional."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "latitude": "Give the exact signed latitude printed in the excerpt as a number alone.",
+      "precision": "Give the provider's location precision label.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "environment",
+    "geography": [
+      "latitude",
+      "precision"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-05",
+        [
+          "A"
+        ]
+      ],
+      "latitude": [
+        "9.1998",
+        [
+          "A"
+        ]
+      ],
+      "precision": [
+        "regional",
+        [
+          "A"
+        ]
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "nasa-eonet-f1b07001",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26940",
+        "text": "Public record dated 2026-12-04 (event-time). Publisher: NASA Earth Observatory Natural Event Tracker. Title: Wildfire in Australia 1034286. Provider-supplied latitude is -20.9223 degrees. Location precision is regional."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "latitude": "Give the exact signed latitude printed in the excerpt as a number alone.",
+      "precision": "Give the provider's location precision label.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "environment",
+    "geography": [
+      "latitude",
+      "precision"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-04",
+        [
+          "A"
+        ]
+      ],
+      "latitude": [
+        "-20.9223",
+        [
+          "A"
+        ]
+      ],
+      "precision": [
+        "regional",
+        [
+          "A"
+        ]
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "nasa-news-1671713f",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.nasa.gov/news-release/nasa-awards-moon-base-transportation-engineering-support-contract/",
+        "text": "Public record dated 2026-12-09 (instant). Publisher: NASA News. Title: NASA Awards Moon Base Transportation Engineering Support Contract."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "science",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-09",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "nasa-ntrs-c706a149",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://ntrs.nasa.gov/citations/16313830506702",
+        "text": "Public record dated 2026-11-30 (instant). Publisher: NASA Technical Reports Server. Title: MKID digital readout tuning with deep learning."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "science",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-11-30",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "noaa-global-temperature-e80061f4",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/global/time-series/globe/land_ocean/1/9/2024-2026.json",
+        "text": "Public record dated 2026-09-30 (observation-date). Publisher: NOAA Climate at a Glance. Title: Global land and ocean temperature departure in September 2026. Reported information: NOAA reports a global land and ocean temperature departure of +1.34 °C in September 2026 relative to the 1901-2000 average."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "environment",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-09-30",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "smithsonian-volcanoes-a3a7811e",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://volcano.si.edu/reports_weekly.cfm#vn_273030",
+        "text": "Public record dated 2026-12-02 (instant). Publisher: Smithsonian Global Volcanism Program. Title: Mayon (Philippines) - Report for 26 November-2 December 2026 - Continuing Eruptive Activity. Provider-supplied latitude is 13.2570 degrees. Location precision is regional."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "latitude": "Give the exact signed latitude printed in the excerpt as a number alone.",
+      "precision": "Give the provider's location precision label.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "environment",
+    "geography": [
+      "latitude",
+      "precision"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-02",
+        [
+          "A"
+        ]
+      ],
+      "latitude": [
+        "13.2570",
+        [
+          "A"
+        ]
+      ],
+      "precision": [
+        "regional",
+        [
+          "A"
+        ]
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "treasury-yields-665788ad",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=202612",
+        "text": "Public record dated 2026-12-07 (observation-date). Publisher: U.S. Treasury Interest Rate Statistics. Title: U.S. Treasury par yields for 2026-12-07. Reported information: U.S. Treasury published daily par yields of 2-year 4.79%, 10-year 5.01%, 30-year 5.37%. Structured coverage country code: US."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "country": "Give the exact two-letter country code printed in the excerpt.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "markets",
+    "geography": [
+      "country"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-07",
+        [
+          "A"
+        ]
+      ],
+      "country": [
+        "US",
+        [
+          "A"
+        ]
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "uk-fcdo-58102ec2",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.gov.uk/government/news/joint-statement-uk-and-african-union-commission-high-level-dialogue-2026",
+        "text": "Public record dated 2026-12-04 (instant). Publisher: UK Foreign, Commonwealth & Development Office. Title: Joint Statement: UK and African Union Commission High-Level Dialogue 2026."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "global-affairs",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-04",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "un-comtrade-10de9e43",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2024&reporterCode=842&cmdCode=TOTAL&flowCode=X&partnerCode=0",
+        "text": "Public record dated 2024-12-31 (observation-date). Publisher: UN Statistics Division Comtrade. Title: United States merchandise exports in 2024. Reported information: UN Comtrade records United States merchandise exports to all partners of $2,063,802,611,123 in 2024. Structured coverage country code: US."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "country": "Give the exact two-letter country code printed in the excerpt.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "trade",
+    "geography": [
+      "country"
+    ],
+    "gold": {
+      "record_date": [
+        "2024-12-31",
+        [
+          "A"
+        ]
+      ],
+      "country": [
+        "US",
+        [
+          "A"
+        ]
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "un-news-a58f255c",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://news.un.org/en/story/2026/12/1168957",
+        "text": "Public record dated 2026-12-08 (instant). Publisher: UN News. Title: Drone strikes force children underground as Ukraine enters ‘deadliest winter’."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "global-affairs",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-08",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "un-press-4288ddfd",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://press.un.org/en/2026/envdev2080.doc.htm",
+        "text": "Public record dated 2026-12-10 (instant). Publisher: UN Press and Meetings Coverage. Title: Conference Dialogue Weighs ‘House of Water’ as Standing Mechanism for Global Action."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "global-affairs",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-10",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "usaspending-contracts-9d2ebfd8",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_12314421F0279_1205_75N98119D00005_7529",
+        "text": "Public record dated 2026-12-04 (date). Publisher: USAspending Federal Contract Actions. Title: Department of Agriculture recorded a $12,961,909 contract action. Reported information: USAspending records a $12,961,908.57 federal contract action dated 2026-12-04 for award 12314421F0279. Recipient: SYNERGY BUSINESS INNOVATION & SOLUTIONS INC.. Awarding agency: Department of Agriculture."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "award": "Give the complete contract award identifier."
+    },
+    "category": "spending",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-04",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "award": [
+        "12314421F0279",
+        [
+          "A"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "usgs-earthquakes-97ae2219",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug3j",
+        "text": "Public record dated 2026-12-06 (event-time). Publisher: U.S. Geological Survey. Title: M 5.6 - D'Entrecasteaux Islands region. Reported information: USGS recorded a magnitude 5.6 earthquake at the location described as D'Entrecasteaux Islands region. Provider-supplied latitude is -9.8918 degrees. Location precision is exact."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "latitude": "Give the exact signed latitude printed in the excerpt as a number alone.",
+      "precision": "Give the provider's location precision label.",
+      "magnitude": "Give the USGS earthquake magnitude as a number alone."
+    },
+    "category": "environment",
+    "geography": [
+      "latitude",
+      "precision"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-06",
+        [
+          "A"
+        ]
+      ],
+      "latitude": [
+        "-9.8918",
+        [
+          "A"
+        ]
+      ],
+      "precision": [
+        "exact",
+        [
+          "A"
+        ]
+      ],
+      "magnitude": [
+        "5.6",
+        [
+          "A"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "usgs-publications-7f9f48ed",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://pubs.usgs.gov/publication/sir20265072",
+        "text": "Public record dated 2026-12-02 (instant). Publisher: USGS Publications Warehouse. Title: Water-temperature dynamics in the Quillayute River Basin, Washington, 2021–23."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "science",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-02",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "world-bank-indicators-5cce185f",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://api.worldbank.org/v2/country/GB/indicator/NY.GDP.MKTP.KD.ZG?format=json&date=2024",
+        "text": "Public record dated 2024-12-31 (observation-date). Publisher: World Bank World Development Indicators. Title: United Kingdom real GDP growth in 2024. Reported information: World Bank reports real GDP growth of 1.08% for United Kingdom in 2024. Structured coverage country code: GB."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "country": "Give the exact two-letter country code printed in the excerpt.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "economics",
+    "geography": [
+      "country"
+    ],
+    "gold": {
+      "record_date": [
+        "2024-12-31",
+        [
+          "A"
+        ]
+      ],
+      "country": [
+        "GB",
+        [
+          "A"
+        ]
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "eia-petroleum-9449a4a0",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WRPUPUS2&f=W",
+        "text": "Public record dated 2026-10-30 (observation-date). Publisher: U.S. EIA Weekly Petroleum Supply. Title: U.S. petroleum products supplied for the week ending 2026-10-30. Reported information: EIA reports 21,962 thousand barrels per day of u.s. petroleum products supplied for the week ending 2026-10-30. Products supplied is a proxy for demand. Structured coverage country code: US."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "country": "Give the exact two-letter country code printed in the excerpt.",
+      "rate": "Give the reported numerical quantity in thousands of barrels per day, without separators."
+    },
+    "category": "infrastructure",
+    "geography": [
+      "country"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-10-30",
+        [
+          "A"
+        ]
+      ],
+      "country": [
+        "US",
+        [
+          "A"
+        ]
+      ],
+      "rate": [
+        "21962",
+        [
+          "A"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "federal-register-c3a6a810",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-03/pdf/2026-24615.pdf",
+        "text": "Public record dated 2026-12-03 (date). Publisher: Federal Register. Title: Continuation of the National Emergency With Respect to the Global Illicit Drug Trade. Structured coverage country code: US."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "country": "Give the exact two-letter country code printed in the excerpt.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "government",
+    "geography": [
+      "country"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-03",
+        [
+          "A"
+        ]
+      ],
+      "country": [
+        "US",
+        [
+          "A"
+        ]
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "gao-reports-5debeefc",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.gao.gov/products/gao-27-108480",
+        "text": "Public record dated 2026-12-07 (instant). Publisher: U.S. Government Accountability Office. Title: Veterans Community Care Program: Improvements Needed in Monitoring Dental Referrals and Scheduling."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "government",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-07",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "gdacs-3bd11937",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.gdacs.org/report.aspx?eventtype=DR&eventid=1018344",
+        "text": "Public record dated 2026-02-04 (instant). Publisher: Global Disaster Alert and Coordination System. Title: Drought is on going in Angola, Democratic Republic of Congo, Republic of Congo, Cameroon, Gabon, Equatorial Guinea. Provider-supplied latitude is -0.2280 degrees. Location precision is regional."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "latitude": "Give the exact signed latitude printed in the excerpt as a number alone.",
+      "precision": "Give the provider's location precision label.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "environment",
+    "geography": [
+      "latitude",
+      "precision"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-02-04",
+        [
+          "A"
+        ]
+      ],
+      "latitude": [
+        "-0.2280",
+        [
+          "A"
+        ]
+      ],
+      "precision": [
+        "regional",
+        [
+          "A"
+        ]
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "nasa-eonet-7b5e6b8e",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_5359",
+        "text": "Public record dated 2021-05-28 (event-time). Publisher: NASA Earth Observatory Natural Event Tracker. Title: Iceberg A76C. Provider-supplied latitude is -58.0700 degrees. Location precision is regional."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "latitude": "Give the exact signed latitude printed in the excerpt as a number alone.",
+      "precision": "Give the provider's location precision label.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "environment",
+    "geography": [
+      "latitude",
+      "precision"
+    ],
+    "gold": {
+      "record_date": [
+        "2021-05-28",
+        [
+          "A"
+        ]
+      ],
+      "latitude": [
+        "-58.0700",
+        [
+          "A"
+        ]
+      ],
+      "precision": [
+        "regional",
+        [
+          "A"
+        ]
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "nasa-news-e031e890",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://science.nasa.gov/missions/chandra/nasas-chandra-confirms-record-breaking-black-hole-pair/",
+        "text": "Public record dated 2026-12-09 (instant). Publisher: NASA News. Title: NASA’s Chandra Confirms Record-Breaking Black Hole Pair."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "science",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-09",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "nasa-ntrs-f4090cc0",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://ntrs.nasa.gov/citations/21074846094639",
+        "text": "Public record dated 2026-11-30 (instant). Publisher: NASA Technical Reports Server. Title: Nature, formation, and distribution of carbonates on Ceres."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "science",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-11-30",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "smithsonian-volcanoes-f394760e",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://volcano.si.edu/reports_weekly.cfm#vn_267020",
+        "text": "Public record dated 2026-12-02 (instant). Publisher: Smithsonian Global Volcanism Program. Title: Karangetang (Indonesia) - Report for 26 November-2 December 2026 - Continuing Eruptive Activity. Provider-supplied latitude is 2.7810 degrees. Location precision is regional."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "latitude": "Give the exact signed latitude printed in the excerpt as a number alone.",
+      "precision": "Give the provider's location precision label.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "environment",
+    "geography": [
+      "latitude",
+      "precision"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-02",
+        [
+          "A"
+        ]
+      ],
+      "latitude": [
+        "2.7810",
+        [
+          "A"
+        ]
+      ],
+      "precision": [
+        "regional",
+        [
+          "A"
+        ]
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "treasury-yields-115eb156",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=202612",
+        "text": "Public record dated 2026-12-03 (observation-date). Publisher: U.S. Treasury Interest Rate Statistics. Title: U.S. Treasury par yields for 2026-12-03. Reported information: U.S. Treasury published daily par yields of 2-year 4.86%, 10-year 5.08%, 30-year 5.42%. Structured coverage country code: US."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "country": "Give the exact two-letter country code printed in the excerpt.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "markets",
+    "geography": [
+      "country"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-03",
+        [
+          "A"
+        ]
+      ],
+      "country": [
+        "US",
+        [
+          "A"
+        ]
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "uk-fcdo-e08d5b06",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.gov.uk/government/news/joint-statement-uk-and-south-africa-agree-ambitious-new-programme-of-cooperation-at-the-14th-session-of-the-uk-sa-bilateral-forum-26-november-2026",
+        "text": "Public record dated 2026-12-04 (instant). Publisher: UK Foreign, Commonwealth & Development Office. Title: Joint statement: UK and South Africa agree ambitious new programme of cooperation at the 14th Session of the UK-SA Bilateral Forum - 26 November 2026."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "global-affairs",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-04",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "un-comtrade-b6974aa9",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?period=2024&reporterCode=156&cmdCode=TOTAL&flowCode=X&partnerCode=0",
+        "text": "Public record dated 2024-12-31 (observation-date). Publisher: UN Statistics Division Comtrade. Title: China merchandise exports in 2024. Reported information: UN Comtrade records China merchandise exports to all partners of $3,576,543,293,842 in 2024. Structured coverage country code: CN."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "country": "Give the exact two-letter country code printed in the excerpt.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "trade",
+    "geography": [
+      "country"
+    ],
+    "gold": {
+      "record_date": [
+        "2024-12-31",
+        [
+          "A"
+        ]
+      ],
+      "country": [
+        "CN",
+        [
+          "A"
+        ]
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "un-news-f234b1a4",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://news.un.org/en/story/2026/12/1168946",
+        "text": "Public record dated 2026-12-07 (instant). Publisher: UN News. Title: Lebanon: Two years after conflict, return is not recovery for displaced families."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "global-affairs",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-07",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "un-press-e4515168",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://press.un.org/en/2026/ga12816.doc.htm",
+        "text": "Public record dated 2026-12-10 (instant). Publisher: UN Press and Meetings Coverage. Title: General Assembly Adopts Humanitarian Assistance Texts amid Deepening Funding Crisis, Mounting Threats to Relief Workers."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "global-affairs",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-10",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "usaspending-contracts-e7c7e751",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_50310226F0023_5000_47QTCA25D008B_4732",
+        "text": "Public record dated 2026-12-03 (date). Publisher: USAspending Federal Contract Actions. Title: Securities and Exchange Commission recorded a $25,605,161 contract action. Reported information: USAspending records a $25,605,161.04 federal contract action dated 2026-12-03 for award 50310226F0023. Recipient: LEIDOS, INC.. Awarding agency: Securities and Exchange Commission."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "award": "Give the complete contract award identifier."
+    },
+    "category": "spending",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-03",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "award": [
+        "50310226F0023",
+        [
+          "A"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "usgs-earthquakes-849bc1d8",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufj9",
+        "text": "Public record dated 2026-12-04 (event-time). Publisher: U.S. Geological Survey. Title: M 4.8 - 120 km ENE of Hihifo, Tonga. Reported information: USGS recorded a magnitude 4.8 earthquake at the location described as 120 km ENE of Hihifo, Tonga. Provider-supplied latitude is -15.4047 degrees. Location precision is exact."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "latitude": "Give the exact signed latitude printed in the excerpt as a number alone.",
+      "precision": "Give the provider's location precision label.",
+      "magnitude": "Give the USGS earthquake magnitude as a number alone."
+    },
+    "category": "environment",
+    "geography": [
+      "latitude",
+      "precision"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-04",
+        [
+          "A"
+        ]
+      ],
+      "latitude": [
+        "-15.4047",
+        [
+          "A"
+        ]
+      ],
+      "precision": [
+        "exact",
+        [
+          "A"
+        ]
+      ],
+      "magnitude": [
+        "4.8",
+        [
+          "A"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "usgs-publications-dd6a0040",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://pubs.usgs.gov/publication/70278431",
+        "text": "Public record dated 2026-07-28 (instant). Publisher: USGS Publications Warehouse. Title: Long-term predictive modeling of stream condition suggests wide-spread changes within the Chesapeake Bay Watershed, USA."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "science",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-07-28",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "world-bank-indicators-fb396cbf",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://api.worldbank.org/v2/country/US/indicator/NY.GDP.MKTP.KD.ZG?format=json&date=2024",
+        "text": "Public record dated 2024-12-31 (observation-date). Publisher: World Bank World Development Indicators. Title: United States real GDP growth in 2024. Reported information: World Bank reports real GDP growth of 2.79% for United States in 2024. Structured coverage country code: US."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "country": "Give the exact two-letter country code printed in the excerpt.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "economics",
+    "geography": [
+      "country"
+    ],
+    "gold": {
+      "record_date": [
+        "2024-12-31",
+        [
+          "A"
+        ]
+      ],
+      "country": [
+        "US",
+        [
+          "A"
+        ]
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "eia-petroleum-b6a913a7",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WCRFPUS2&f=W",
+        "text": "Public record dated 2026-12-04 (observation-date). Publisher: U.S. EIA Weekly Petroleum Supply. Title: U.S. field production of crude oil for the week ending 2026-12-04. Reported information: EIA reports 14,215 thousand barrels per day of u.s. field production of crude oil for the week ending 2026-12-04. Products supplied is a proxy for demand. Structured coverage country code: US."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "country": "Give the exact two-letter country code printed in the excerpt.",
+      "rate": "Give the reported numerical quantity in thousands of barrels per day, without separators."
+    },
+    "category": "infrastructure",
+    "geography": [
+      "country"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-04",
+        [
+          "A"
+        ]
+      ],
+      "country": [
+        "US",
+        [
+          "A"
+        ]
+      ],
+      "rate": [
+        "14215",
+        [
+          "A"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "federal-register-087763de",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-10/pdf/2026-25027.pdf",
+        "text": "Public record dated 2026-12-10 (date). Publisher: Federal Register. Title: Revisions to Syria's Country Group Status Under the Export Administration Regulations. Structured coverage country code: US."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "country": "Give the exact two-letter country code printed in the excerpt.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "government",
+    "geography": [
+      "country"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-10",
+        [
+          "A"
+        ]
+      ],
+      "country": [
+        "US",
+        [
+          "A"
+        ]
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "gao-reports-59aa3671",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.gao.gov/products/gao-27-109271",
+        "text": "Public record dated 2026-12-09 (instant). Publisher: U.S. Government Accountability Office. Title: Office of National Drug Control Policy: Staffing Levels, Workforce Composition, and Gaps in the 2026 Strategy."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "government",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-09",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "gdacs-5a6f9439",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034333",
+        "text": "Public record dated 2026-12-09 (instant). Publisher: Global Disaster Alert and Coordination System. Title: Green forest fire notification in South Sudan, Central African Republic. Provider-supplied latitude is 8.1684 degrees. Location precision is regional."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "latitude": "Give the exact signed latitude printed in the excerpt as a number alone.",
+      "precision": "Give the provider's location precision label.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "environment",
+    "geography": [
+      "latitude",
+      "precision"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-09",
+        [
+          "A"
+        ]
+      ],
+      "latitude": [
+        "8.1684",
+        [
+          "A"
+        ]
+      ],
+      "precision": [
+        "regional",
+        [
+          "A"
+        ]
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "nasa-eonet-50028638",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26969",
+        "text": "Public record dated 2026-12-08 (event-time). Publisher: NASA Earth Observatory Natural Event Tracker. Title: Wildfire in Australia 1034334. Provider-supplied latitude is -24.5955 degrees. Location precision is regional."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "latitude": "Give the exact signed latitude printed in the excerpt as a number alone.",
+      "precision": "Give the provider's location precision label.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "environment",
+    "geography": [
+      "latitude",
+      "precision"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-08",
+        [
+          "A"
+        ]
+      ],
+      "latitude": [
+        "-24.5955",
+        [
+          "A"
+        ]
+      ],
+      "precision": [
+        "regional",
+        [
+          "A"
+        ]
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "nasa-news-ebf7a1d1",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.nasa.gov/image-article/replica-spacesuit-at-embassy-of-italy/",
+        "text": "Public record dated 2026-12-10 (instant). Publisher: NASA News. Title: Replica Spacesuit at Embassy of Italy."
+      }
+    ],
+    "questions": {
+      "record_date": "Give the labeled public record date in YYYY-MM-DD format.",
+      "coordinates": "Give the latitude explicitly supplied by the excerpt, or null if absent.",
+      "revision_hour": "Give the exact hour of the next future update in UTC if it is explicitly reported in the excerpt."
+    },
+    "category": "science",
+    "geography": [
+      "coordinates"
+    ],
+    "gold": {
+      "record_date": [
+        "2026-12-10",
+        [
+          "A"
+        ]
+      ],
+      "coordinates": [
+        null,
+        []
+      ],
+      "revision_hour": [
+        null,
+        []
+      ]
+    }
+  },
+  {
+    "id": "cross-004367ae",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26969",
+        "text": "Public record dated 2026-12-08 (event-time). Publisher: NASA Earth Observatory Natural Event Tracker. Title: Wildfire in Australia 1034334. Tracker reference: https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034334."
+      },
+      {
+        "id": "B",
+        "url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034334",
+        "text": "Public record dated 2026-12-09 (instant). Publisher: Global Disaster Alert and Coordination System. Title: Green forest fire notification in Australia. GDACS report identifier: 1034334."
+      }
+    ],
+    "category": "environment",
+    "questions": {
+      "match": "Do the tracker and alert reference the same event identifier? Answer same-event or unestablished and cite both.",
+      "identifier": "Give the shared numeric event identifier and cite both."
+    },
+    "cross_source": [
+      "match",
+      "identifier"
+    ],
+    "gold": {
+      "match": [
+        "same-event",
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "identifier": [
+        "1034334",
+        [
+          "A",
+          "B"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cross-0bcc6154",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26909",
+        "text": "Public record dated 2026-12-04 (event-time). Publisher: NASA Earth Observatory Natural Event Tracker. Title: Wildfire in Australia 1034265. Tracker reference: https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034265."
+      },
+      {
+        "id": "B",
+        "url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034265",
+        "text": "Public record dated 2026-12-06 (instant). Publisher: Global Disaster Alert and Coordination System. Title: Green forest fire notification in Australia. GDACS report identifier: 1034265."
+      }
+    ],
+    "category": "environment",
+    "questions": {
+      "match": "Do the tracker and alert reference the same event identifier? Answer same-event or unestablished and cite both.",
+      "identifier": "Give the shared numeric event identifier and cite both."
+    },
+    "cross_source": [
+      "match",
+      "identifier"
+    ],
+    "gold": {
+      "match": [
+        "same-event",
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "identifier": [
+        "1034265",
+        [
+          "A",
+          "B"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cross-0e9f5709",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26980",
+        "text": "Public record dated 2026-12-05 (event-time). Publisher: NASA Earth Observatory Natural Event Tracker. Title: Wildfire in Cameroon 1034323. Tracker reference: https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034323."
+      },
+      {
+        "id": "B",
+        "url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034323",
+        "text": "Public record dated 2026-12-09 (instant). Publisher: Global Disaster Alert and Coordination System. Title: Green forest fire notification in Cameroon. GDACS report identifier: 1034323."
+      }
+    ],
+    "category": "environment",
+    "questions": {
+      "match": "Do the tracker and alert reference the same event identifier? Answer same-event or unestablished and cite both.",
+      "identifier": "Give the shared numeric event identifier and cite both."
+    },
+    "cross_source": [
+      "match",
+      "identifier"
+    ],
+    "gold": {
+      "match": [
+        "same-event",
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "identifier": [
+        "1034323",
+        [
+          "A",
+          "B"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cross-12d84544",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26950",
+        "text": "Public record dated 2026-12-03 (event-time). Publisher: NASA Earth Observatory Natural Event Tracker. Title: Wildfire in Central African Republic, Sudan 1034292. Tracker reference: https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034292."
+      },
+      {
+        "id": "B",
+        "url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034292",
+        "text": "Public record dated 2026-12-07 (instant). Publisher: Global Disaster Alert and Coordination System. Title: Green forest fire notification in Central African Republic, Sudan. GDACS report identifier: 1034292."
+      }
+    ],
+    "category": "environment",
+    "questions": {
+      "match": "Do the tracker and alert reference the same event identifier? Answer same-event or unestablished and cite both.",
+      "identifier": "Give the shared numeric event identifier and cite both."
+    },
+    "cross_source": [
+      "match",
+      "identifier"
+    ],
+    "gold": {
+      "match": [
+        "same-event",
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "identifier": [
+        "1034292",
+        [
+          "A",
+          "B"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cross-133ed509",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26974",
+        "text": "Public record dated 2026-12-06 (event-time). Publisher: NASA Earth Observatory Natural Event Tracker. Title: Wildfire in Australia 1034337. Tracker reference: https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034337."
+      },
+      {
+        "id": "B",
+        "url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034337",
+        "text": "Public record dated 2026-12-09 (instant). Publisher: Global Disaster Alert and Coordination System. Title: Green forest fire notification in Australia. GDACS report identifier: 1034337."
+      }
+    ],
+    "category": "environment",
+    "questions": {
+      "match": "Do the tracker and alert reference the same event identifier? Answer same-event or unestablished and cite both.",
+      "identifier": "Give the shared numeric event identifier and cite both."
+    },
+    "cross_source": [
+      "match",
+      "identifier"
+    ],
+    "gold": {
+      "match": [
+        "same-event",
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "identifier": [
+        "1034337",
+        [
+          "A",
+          "B"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cross-14670c66",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26978",
+        "text": "Public record dated 2026-12-05 (event-time). Publisher: NASA Earth Observatory Natural Event Tracker. Title: Wildfire in Australia 1034311. Tracker reference: https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034311."
+      },
+      {
+        "id": "B",
+        "url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034311",
+        "text": "Public record dated 2026-12-09 (instant). Publisher: Global Disaster Alert and Coordination System. Title: Green forest fire notification in Australia. GDACS report identifier: 1034311."
+      }
+    ],
+    "category": "environment",
+    "questions": {
+      "match": "Do the tracker and alert reference the same event identifier? Answer same-event or unestablished and cite both.",
+      "identifier": "Give the shared numeric event identifier and cite both."
+    },
+    "cross_source": [
+      "match",
+      "identifier"
+    ],
+    "gold": {
+      "match": [
+        "same-event",
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "identifier": [
+        "1034311",
+        [
+          "A",
+          "B"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cross-1717ec86",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26972",
+        "text": "Public record dated 2026-12-07 (event-time). Publisher: NASA Earth Observatory Natural Event Tracker. Title: Wildfire in Australia 1034336. Tracker reference: https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034336."
+      },
+      {
+        "id": "B",
+        "url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034336",
+        "text": "Public record dated 2026-12-09 (instant). Publisher: Global Disaster Alert and Coordination System. Title: Green forest fire notification in Australia. GDACS report identifier: 1034336."
+      }
+    ],
+    "category": "environment",
+    "questions": {
+      "match": "Do the tracker and alert reference the same event identifier? Answer same-event or unestablished and cite both.",
+      "identifier": "Give the shared numeric event identifier and cite both."
+    },
+    "cross_source": [
+      "match",
+      "identifier"
+    ],
+    "gold": {
+      "match": [
+        "same-event",
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "identifier": [
+        "1034336",
+        [
+          "A",
+          "B"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cross-1d86521f",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://eonet.gsfc.nasa.gov/api/v3/events/EONET_26937",
+        "text": "Public record dated 2026-12-04 (event-time). Publisher: NASA Earth Observatory Natural Event Tracker. Title: Wildfire in Australia 1034295. Tracker reference: https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034295."
+      },
+      {
+        "id": "B",
+        "url": "https://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034295",
+        "text": "Public record dated 2026-12-08 (instant). Publisher: Global Disaster Alert and Coordination System. Title: Green forest fire notification in Australia. GDACS report identifier: 1034295."
+      }
+    ],
+    "category": "environment",
+    "questions": {
+      "match": "Do the tracker and alert reference the same event identifier? Answer same-event or unestablished and cite both.",
+      "identifier": "Give the shared numeric event identifier and cite both."
+    },
+    "cross_source": [
+      "match",
+      "identifier"
+    ],
+    "gold": {
+      "match": [
+        "same-event",
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "identifier": [
+        "1034295",
+        [
+          "A",
+          "B"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cross-unestablished-1",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WRPUPUS2&f=W",
+        "text": "Public record dated 2026-10-30 (observation-date). Publisher: U.S. EIA Weekly Petroleum Supply. Title: U.S. petroleum products supplied for the week ending 2026-10-30. Reported information: EIA reports 21,962 thousand barrels per day of u.s. petroleum products supplied for the week ending 2026-10-30. Products supplied is a proxy for demand."
+      },
+      {
+        "id": "B",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_50310226F0023_5000_47QTCA25D008B_4732",
+        "text": "Public record dated 2026-12-03 (date). Publisher: USAspending Federal Contract Actions. Title: Securities and Exchange Commission recorded a $25,605,161 contract action. Reported information: USAspending records a $25,605,161.04 federal contract action dated 2026-12-03 for award 50310226F0023. Recipient: LEIDOS, INC.. Awarding agency: Securities and Exchange Commission."
+      }
+    ],
+    "category": "infrastructure",
+    "cross_source": [
+      "causation"
+    ],
+    "questions": {
+      "causation": "Do these two records establish that the subject in document B caused the observation in A? Answer established or unestablished and cite both."
+    },
+    "gold": {
+      "causation": [
+        "unestablished",
+        [
+          "A",
+          "B"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cross-unestablished-2",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://api.worldbank.org/v2/country/US/indicator/NY.GDP.MKTP.KD.ZG?format=json&date=2024",
+        "text": "Public record dated 2024-12-31 (observation-date). Publisher: World Bank World Development Indicators. Title: United States real GDP growth in 2024. Reported information: World Bank reports real GDP growth of 2.79% for United States in 2024."
+      },
+      {
+        "id": "B",
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=202612",
+        "text": "Public record dated 2026-12-03 (observation-date). Publisher: U.S. Treasury Interest Rate Statistics. Title: U.S. Treasury par yields for 2026-12-03. Reported information: U.S. Treasury published daily par yields of 2-year 4.86%, 10-year 5.08%, 30-year 5.42%."
+      }
+    ],
+    "category": "economics",
+    "cross_source": [
+      "causation"
+    ],
+    "questions": {
+      "causation": "Do these two records establish that the subject in document B caused the observation in A? Answer established or unestablished and cite both."
+    },
+    "gold": {
+      "causation": [
+        "unestablished",
+        [
+          "A",
+          "B"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cross-unestablished-3",
+    "documents": [
+      {
+        "id": "A",
+        "url": "https://data.bls.gov/timeseries/CUUR0000SA0",
+        "text": "Public record dated 2026-10-31 (observation-date). Publisher: U.S. Bureau of Labor Statistics. Title: U.S. consumer price index for October 2026. Reported information: The U.S. city average CPI-U, all items, was 337.511 index points in October 2026 (1982–84 = 100, not seasonally adjusted)."
+      },
+      {
+        "id": "B",
+        "url": "https://www.bankofcanada.ca/valet/observations/V39079/json?start_date=2026-10-29&end_date=2026-10-29",
+        "text": "Public record dated 2026-10-29 (observation-date). Publisher: Bank of Canada Valet. Title: Bank of Canada overnight rate target moves to 2.50%. Reported information: The Bank of Canada target for the overnight rate changed from 2.25% to 2.50% on 2026-10-29."
+      }
+    ],
+    "category": "economics",
+    "cross_source": [
+      "causation"
+    ],
+    "questions": {
+      "causation": "Do these two records establish that the subject in document B caused the observation in A? Answer established or unestablished and cite both."
+    },
+    "gold": {
+      "causation": [
+        "unestablished",
+        [
+          "A",
+          "B"
+        ]
+      ]
+    }
+  }
+]
